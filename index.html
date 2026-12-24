@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السلامة والصحة المهنية - مراجعة شاملة</title>
+<style>
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --text: #23262a;
+  --muted: #6b7280;
+  --primary: #b45309;
+  --primary-dark: #92400e;
+  --accent: #0f766e;
+  --border: #e6e1d6;
+  --success: #047857;
+  --danger: #b91c1c;
+  --shadow: 0 4px 14px rgba(0,0,0,.06);
+  --radius: 14px;
+  --font-size: 16px;
+  --font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #101314;
+  --card: #191d1f;
+  --text: #e5e7e6;
+  --muted: #9aa3a5;
+  --primary: #f59e0b;
+  --primary-dark: #d97706;
+  --accent: #2dd4bf;
+  --border: #2a3134;
+  --success: #34d399;
+  --danger: #f87171;
+  --shadow: 0 4px 14px rgba(0,0,0,.45);
+}
+[data-theme="sepia"] {
+  --bg: #f5ecd7;
+  --card: #fdf6e3;
+  --text: #3b2f1e;
+  --muted: #7a6a4f;
+  --primary: #b45309;
+  --primary-dark: #92400e;
+  --accent: #0f766e;
+  --border: #e0d3b8;
+  --success: #15803d;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  transition: background .3s, color .3s;
+}
+a { color: var(--primary); }
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: .6rem 1rem;
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+}
+header h1 { font-size: 1.15rem; color: var(--primary); flex: 1; min-width: 200px; }
+.icon-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text); width: 40px; height: 40px; border-radius: 10px;
+  cursor: pointer; font-size: 1.1rem; display: grid; place-items: center;
+  transition: .2s;
+}
+.icon-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.layout { display: flex; max-width: 1400px; margin: 0 auto; }
+nav.sidebar {
+  width: 260px; flex-shrink: 0;
+  padding: 1rem;
+  position: sticky; top: 60px; align-self: flex-start;
+  max-height: calc(100vh - 70px); overflow-y: auto;
+}
+nav.sidebar a {
+  display: block; padding: .55rem .8rem; border-radius: 9px;
+  text-decoration: none; color: var(--text); font-size: .92rem;
+  margin-bottom: .25rem; transition: .2s;
+}
+nav.sidebar a:hover, nav.sidebar a.active {
+  background: var(--primary); color: #fff;
+}
+main { flex: 1; padding: 1.2rem; min-width: 0; }
+section.block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 90px;
+}
+section.block > h2 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: .5rem;
+  margin-bottom: 1rem;
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+}
+h3 { color: var(--accent); font-size: 1.05rem; margin: 1rem 0 .5rem; }
+h4 { font-size: .98rem; margin: .8rem 0 .4rem; }
+p, li { margin-bottom: .45rem; }
+ul, ol { padding-inline-start: 1.4rem; margin-bottom: .6rem; }
+.highlight { background: rgba(180,83,9,.14); padding: .1rem .35rem; border-radius: 5px; font-weight: 600; }
+.badge {
+  display: inline-block; background: var(--primary); color: #fff;
+  font-size: .72rem; padding: .12rem .55rem; border-radius: 999px;
+  vertical-align: middle; margin-inline-start: .35rem;
+}
+.table-wrap { overflow-x: auto; margin: .8rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 500px; }
+th, td { border: 1px solid var(--border); padding: .55rem .7rem; text-align: start; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) td { background: rgba(180,83,9,.05); }
+.quiz-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem; margin-bottom: 1rem;
+}
+.quiz-card .q { font-weight: 700; margin-bottom: .6rem; }
+.quiz-card .q .num {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: .8rem;
+  margin-inline-end: .5rem;
+}
+.option {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .45rem .7rem; border: 1px solid var(--border);
+  border-radius: 9px; margin-bottom: .4rem; cursor: pointer;
+  transition: .2s;
+}
+.option:hover { border-color: var(--primary); }
+.option input { accent-color: var(--primary); }
+.option.correct { border-color: var(--success); background: rgba(5,150,105,.12); }
+.option.wrong { border-color: var(--danger); background: rgba(220,38,38,.1); }
+.feedback { font-size: .88rem; margin-top: .4rem; display: none; }
+.feedback.show { display: block; }
+.feedback.ok { color: var(--success); }
+.feedback.no { color: var(--danger); }
+.quiz-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+.btn {
+  background: var(--primary); color: #fff; border: none;
+  padding: .55rem 1.1rem; border-radius: 10px; cursor: pointer;
+  font-size: .9rem; font-weight: 600; transition: .2s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn.outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn.outline:hover { background: var(--primary); color: #fff; }
+.fill-input {
+  width: 100%; padding: .6rem .8rem; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: .95rem; margin-top: .4rem;
+}
+.fill-input:focus { outline: none; border-color: var(--primary); }
+.fill-input.correct { border-color: var(--success); background: rgba(5,150,105,.08); }
+.fill-input.wrong { border-color: var(--danger); background: rgba(220,38,38,.07); }
+.settings-panel {
+  position: fixed; top: 0; inset-inline-start: 0; height: 100%; width: 320px;
+  background: var(--card); z-index: 100;
+  box-shadow: 0 0 40px rgba(0,0,0,.3);
+  transform: translateX(-110%); transition: transform .3s;
+  padding: 1.2rem; overflow-y: auto;
+}
+.settings-panel.open { transform: translateX(0); }
+.settings-panel h3 { margin-top: 0; color: var(--primary); display: flex; justify-content: space-between; }
+.setting-group { margin-bottom: 1.3rem; }
+.setting-group label { display: block; font-weight: 600; margin-bottom: .5rem; font-size: .92rem; }
+.theme-swatches { display: flex; gap: .6rem; }
+.swatch {
+  width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
+  border: 3px solid transparent; transition: .2s;
+}
+.swatch.active { border-color: var(--accent); transform: scale(1.08); }
+.swatch.light { background: #f6f5f1; border-color: #d8d2c4; }
+.swatch.dark { background: #101314; border-color: #2a3134; }
+.swatch.sepia { background: #f5ecd7; border-color: #d6c39a; }
+input[type="range"] { width: 100%; accent-color: var(--primary); }
+select {
+  width: 100%; padding: .5rem; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: .92rem;
+}
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 99; opacity: 0; pointer-events: none; transition: .3s;
+}
+.overlay.show { opacity: 1; pointer-events: auto; }
+.collapsible > h2 { cursor: pointer; user-select: none; }
+.collapsible > h2::after { content: ""; width: 9px; height: 9px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .3s; margin-inline-start: .6rem; margin-top: -3px; }
+.collapsible.collapsed > h2::after { transform: rotate(-45deg); }
+html[dir="rtl"] .collapsible.collapsed > h2::after { transform: rotate(135deg); }
+.collapsible.collapsed > .collapsible-body { display: none; }
+.search-box {
+  width: 100%; padding: .65rem 1rem; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  font-family: inherit; font-size: .95rem; margin-bottom: 1.2rem;
+}
+.search-box:focus { outline: none; border-color: var(--primary); }
+.to-top {
+  position: fixed; bottom: 20px; inset-inline-start: 20px; z-index: 60;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--primary); color: #fff; border: none;
+  font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow);
+  display: none; place-items: center;
+}
+.to-top.show { display: grid; }
+mark { background: #fde047; color: #000; border-radius: 3px; padding: 0 2px; }
+[data-theme="dark"] mark { background: #facc15; }
+@media (max-width: 900px) {
+  nav.sidebar { display: none; }
+  main { padding: .8rem; }
+  section.block { padding: 1rem; }
+}
+@media (max-width: 500px) {
+  :root { --font-size: 15px; }
+  header { gap: .45rem; padding: .5rem .7rem; }
+  header h1 { font-size: .95rem; min-width: 0; line-height: 1.35; }
+  .icon-btn { width: 36px; height: 36px; }
+  .icon-btn .ico { width: 18px; height: 18px; }
+  .icon-btn.lang-btn { min-width: 50px; font-size: .72rem; }
+}
+
+/* ---- icons & language ---- */
+.ico { width: 1.15em; height: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.18em; }
+.icon-btn .ico { width: 20px; height: 20px; }
+.icon-btn.lang-btn { width: auto; min-width: 58px; padding: 0 .55rem; display: flex; align-items: center; justify-content: center; gap: .3rem; font-size: .78rem; font-weight: 700; letter-spacing: .4px; }
+.btn .ico { width: 17px; height: 17px; }
+.setting-group label { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.fs-label { display: inline; }
+.setting-group label .ico, .settings-panel h3 .ico { width: 17px; height: 17px; color: var(--primary); vertical-align: -.22em; }
+.settings-panel h3 .icon-btn .ico { width: 15px; height: 15px; color: var(--text); }
+.foot-ico { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+html[dir="rtl"] .settings-panel { transform: translateX(110%); }
+html[dir="rtl"] .settings-panel.open { transform: translateX(0); }
+html[lang="en"] body { font-family: var(--font-family); }
+.feedback .ico { width: 15px; height: 15px; margin-inline-end: .3rem; }
+
+/* ---- solved-answers rendering + language blocks ---- */
+[hidden] { display: none !important; }
+.option.static { cursor: default; }
+.option.static:hover { border-color: var(--border); }
+.option.static.correct:hover { border-color: var(--success); }
+.answer {
+  border-inline-start: 3px solid var(--success);
+  background: rgba(5,150,105,.07);
+  border-radius: 9px; padding: .55rem .8rem; margin-top: .55rem; font-size: .95rem;
+}
+.answer strong { color: var(--success); }
+[data-theme="dark"] .answer { background: rgba(52,211,153,.09); }
+.sol-note { color: var(--muted); font-size: .9rem; margin-bottom: .9rem; }
+</style>
+</head>
+<body data-theme="light">
+
+<header>
+  <h1><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="t-ar">السلامة والصحة المهنية — مراجعة شاملة</span><span class="t-en" hidden>Occupational Safety and Health — Complete Review</span></h1>
+  <button class="icon-btn" id="btnSearch" title="بحث" data-ar-title="بحث" data-en-title="Search" aria-label="بحث"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+  <button class="icon-btn" id="btnFull" title="ملء الشاشة" data-ar-title="ملء الشاشة" data-en-title="Fullscreen" aria-label="ملء الشاشة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button class="icon-btn lang-btn" id="btnLang" title="اللغة / Language" aria-label="Language / اللغة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="langLabel">EN</span></button>
+  <button class="icon-btn" id="btnSettings" title="الإعدادات" data-ar-title="الإعدادات" data-en-title="Settings" aria-label="الإعدادات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <a href="#sec1"><span class="t-ar">1. مقدمة</span><span class="t-en" hidden>1. Introduction</span></a>
+    <a href="#sec2"><span class="t-ar">2. المخاطر المهنية</span><span class="t-en" hidden>2. Occupational Hazards</span></a>
+    <a href="#sec3"><span class="t-ar">3. معدات الوقاية</span><span class="t-en" hidden>3. Protective Equipment</span></a>
+    <a href="#sec4"><span class="t-ar">4. الحوادث والإصابات</span><span class="t-en" hidden>4. Accidents and Injuries</span></a>
+    <a href="#sec5"><span class="t-ar">5. حل الأسئلة</span><span class="t-en" hidden>5. Solved Questions</span></a>
+  </nav>
+
+  <main id="main">
+    <input type="text" class="search-box" id="searchBox" placeholder="ابحث في المحتوى...">
+
+    <section class="block collapsible" id="sec1">
+      <h2><span class="t-ar">1. مقدمة: إيه هي السلامة والصحة المهنية</span><span class="t-en" hidden>1. Introduction: What Is Occupational Safety and Health</span></h2>
+      <div class="collapsible-body">
+        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
+        <p><strong>التعريف:</strong> السلامة والصحة المهنية هي مجموعة الإجراءات والقواعد اللي بتحمي الإنسان من <span class="highlight">مخاطر بيئة العمل</span> وتحافظ على صحته وسلامته أثناء أداء شغله.</p>
+        <h3>أهمية الموضوع</h3>
+        <ul>
+          <li>الوقاية من الحوادث والإصابات.</li>
+          <li>الحفاظ على صحة العامل على المدى الطويل.</li>
+          <li>زيادة الإنتاجية وتقليل الخسائر.</li>
+        </ul></div>
+        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
+        <p><strong>Definition:</strong> Occupational safety and health is the set of measures and rules that protect people from <span class="highlight">workplace hazards</span> and keep them healthy and safe while doing their job.</p>
+        <h3>Why it matters</h3>
+        <ul>
+          <li>Preventing accidents and injuries.</li>
+          <li>Protecting the worker's long-term health.</li>
+          <li>Raising productivity and cutting losses.</li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec2">
+      <h2><span class="t-ar">2. المخاطر المهنية وأنواعها</span><span class="t-en" hidden>2. Occupational Hazards and Their Types</span></h2>
+      <div class="collapsible-body">
+        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
+        <p>المخاطر المهنية هي كل سبب ممكن يؤدي لإصابة أو مرض للعامل، وبتتقسم حسب طبيعتها لعدة أنواع.</p>
+        <div class="table-wrap">
+        <table>
+          <tr><th>النوع</th><th>أمثلة</th></tr>
+          <tr><td><strong>مخاطر طبيعية</strong></td><td>الحرارة، الرطوبة، الضوضاء، الإضاءة.</td></tr>
+          <tr><td><strong>مخاطر ميكانيكية</strong></td><td>الآلات المتحركة، السقوط، الاصطدام.</td></tr>
+          <tr><td><strong>مخاطر كيميائية</strong></td><td>الأبخرة، الغازات، المواد السامة.</td></tr>
+        </table>
+        </div></div>
+        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
+        <p>Occupational hazards are anything that can injure a worker or make them ill, and they are grouped by their nature.</p>
+        <div class="table-wrap">
+        <table>
+          <tr><th>Type</th><th>Examples</th></tr>
+          <tr><td><strong>Physical</strong></td><td>Heat, humidity, noise, lighting.</td></tr>
+          <tr><td><strong>Mechanical</strong></td><td>Moving machinery, falls, collisions.</td></tr>
+          <tr><td><strong>Chemical</strong></td><td>Vapours, gases, toxic substances.</td></tr>
+        </table>
+        </div></div>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec3">
+      <h2><span class="t-ar">3. معدات الوقاية الشخصية</span><span class="t-en" hidden>3. Personal Protective Equipment</span></h2>
+      <div class="collapsible-body">
+        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
+        <p>معدات الوقاية الشخصية هي آخر خط دفاع بين العامل والخطر، وبتُستخدم بعد ما تفشل الوسائل الهندسية في السيطرة على الخطر.</p>
+        <ul>
+          <li>خوذة الرأس لحماية الرأس من السقوط.</li>
+          <li>نظارة وواقي الوجه لحماية العين.</li>
+          <li>قفازات وأحذية سلامة.</li>
+        </ul></div>
+        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
+        <p>Personal protective equipment is the last line of defence between the worker and the hazard, used after engineering controls have failed to control it.</p>
+        <ul>
+          <li>A helmet to protect the head from falling objects.</li>
+          <li>Goggles and a face shield to protect the eyes.</li>
+          <li>Gloves and safety shoes.</li>
+        </ul></div>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec4">
+      <h2><span class="t-ar">4. الحوادث والإصابات المهنية</span><span class="t-en" hidden>4. Occupational Accidents and Injuries</span></h2>
+      <div class="collapsible-body">
+        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
+        <p>الحادث المهني هو حدث مفاجئ غير متوقع بيحصل أثناء العمل وبيسبب إصابة أو خسارة في الأرواح أو المعدات.</p>
+        <h3>أسباب الحوادث</h3>
+        <ul>
+          <li>أسباب شخصية: الإهمال وعدم الالتزام بالتعليمات.</li>
+          <li>أسباب فنية: عطل في المعدات أو سوء التصميم.</li>
+        </ul></div>
+        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
+        <p>An occupational accident is a sudden, unexpected event during work that causes injury or loss of life or equipment.</p>
+        <h3>Causes of accidents</h3>
+        <ul>
+          <li>Personal causes: negligence and ignoring instructions.</li>
+          <li>Technical causes: equipment failure or poor design.</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="block" id="sec5">
+      <h2><span class="t-ar">5. حل أسئلة المراجعة</span><span class="t-en" hidden>5. Solved Review Questions</span></h2>
+      <div data-lang="ar">
+        <p class="sol-note">كل أسئلة المراجعة محلولة هنا، والإجابة الصحيحة ظاهرة تحت كل سؤال.</p>
+      <div class="quiz-card">
+        <div class="q"><span class="num">1</span>(سؤال مؤقت) السلامة والصحة المهنية تهدف إلى:</div>
+        <div class="option static"><span>زيادة الأرباح فقط</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>حماية العامل من مخاطر العمل</span></div>
+        <div class="option static"><span>تقليل عدد العمال</span></div>
+        <div class="option static"><span>تأخير الإنتاج</span></div>
+        <div class="answer"><strong>الإجابة:</strong> حماية العامل من مخاطر العمل.</div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">2</span>(سؤال مؤقت) معدات الوقاية الشخصية هي خط الدفاع الأول ضد الخطر.</div>
+        <div class="option static"><span>صح</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>خطأ</span></div>
+        <div class="answer"><strong>الإجابة:</strong> خطأ — هي آخر خط دفاع، وبتُستخدم بعد الوسائل الهندسية.</div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">3</span>(سؤال مؤقت) عرّف الحادث المهني.</div>
+        <div class="answer"><strong>الإجابة:</strong> حدث مفاجئ غير متوقع يقع أثناء العمل ويسبب إصابة أو خسارة في الأرواح أو المعدات.</div>
+      </div>
+      </div>
+      <div data-lang="en" hidden>
+        <p class="sol-note">Every review question is solved here, with the correct answer shown under each one.</p>
+      <div class="quiz-card">
+        <div class="q"><span class="num">1</span>(Placeholder question) Occupational safety and health aims to:</div>
+        <div class="option static"><span>Raising profit only</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>Protecting the worker from workplace hazards</span></div>
+        <div class="option static"><span>Cutting the number of workers</span></div>
+        <div class="option static"><span>Delaying production</span></div>
+        <div class="answer"><strong>Answer:</strong> Protecting the worker from workplace hazards.</div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">2</span>(Placeholder question) Personal protective equipment is the first line of defence against a hazard.</div>
+        <div class="option static"><span>True</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>False</span></div>
+        <div class="answer"><strong>Answer:</strong> False — it is the last line of defence, used after engineering controls.</div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">3</span>(Placeholder question) Define an occupational accident.</div>
+        <div class="answer"><strong>Answer:</strong> A sudden, unexpected event during work that causes injury or loss of life or equipment.</div>
+      </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="settings-panel" id="settingsPanel">
+  <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="t-ar">الإعدادات</span><span class="t-en" hidden>Settings</span> <button class="icon-btn" onclick="closeSettings()" style="width:32px;height:32px;font-size:.9rem;" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></h3>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span class="t-ar">الثيم</span><span class="t-en" hidden>Theme</span></label>
+    <div class="theme-swatches">
+      <div class="swatch light active" data-theme="light" title="فاتح" data-ar-title="فاتح" data-en-title="Light"></div>
+      <div class="swatch dark" data-theme="dark" title="داكن" data-ar-title="داكن" data-en-title="Dark"></div>
+      <div class="swatch sepia" data-theme="sepia" title="سيبيا" data-ar-title="سيبيا" data-en-title="Sepia"></div>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span class="fs-label"><span class="t-ar">حجم الخط</span><span class="t-en" hidden>Font size</span>: <span id="fsVal">16</span>px</span></label>
+    <input type="range" id="fontSize" min="12" max="24" value="16" step="1">
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 4-8 4 8"/><path d="M4.2 13h5.6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></svg><span class="t-ar">نوع الخط</span><span class="t-en" hidden>Font family</span></label>
+    <select id="fontFamily">
+      <option value="'Segoe UI', Tahoma, sans-serif">Segoe UI (افتراضي)</option>
+      <option value="'Tahoma', sans-serif">Tahoma</option>
+      <option value="'Arial', sans-serif">Arial</option>
+      <option value="'Georgia', serif">Georgia (Serif)</option>
+      <option value="'Courier New', monospace">Courier New</option>
+      <option value="'Amiri', serif">Amiri (عربي)</option>
+      <option value="'Cairo', sans-serif">Cairo (عربي)</option>
+    </select>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span class="t-ar">اختصار المحتوى</span><span class="t-en" hidden>Content shortcuts</span></label>
+    <button class="btn outline" style="width:100%;" onclick="toggleAllCollapse()"><span class="t-ar">طي / فتح كل الأقسام</span><span class="t-en" hidden>Collapse / expand all sections</span></button>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span class="t-ar">ملء الشاشة</span><span class="t-en" hidden>Fullscreen</span></label>
+    <button class="btn outline" style="width:100%;" onclick="toggleFullscreen()"><span class="t-ar">تبديل ملء الشاشة</span><span class="t-en" hidden>Toggle fullscreen</span></button>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg><span class="t-ar">إضافات</span><span class="t-en" hidden>Extras</span></label>
+    <label style="font-weight:400;display:flex;align-items:center;gap:.5rem;cursor:pointer;">
+      <input type="checkbox" id="wideMode" onchange="toggleWide()"> <span class="t-ar">عرض عريض (بدون شريط جانبي)</span><span class="t-en" hidden>Wide view (no sidebar)</span>
+    </label>
+  </div>
+</aside>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="إلى الأعلى"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+
+<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener"><svg class="foot-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg> ALAMBRATOR</a></div>
+</body>
+<script>
+const root = document.documentElement;
+const settingsPanel = document.getElementById('settingsPanel');
+const overlay = document.getElementById('overlay');
+
+function openSettings(){ settingsPanel.classList.add('open'); overlay.classList.add('show'); }
+function closeSettings(){ settingsPanel.classList.remove('open'); overlay.classList.remove('show'); }
+document.getElementById('btnSettings').addEventListener('click', openSettings);
+overlay.addEventListener('click', closeSettings);
+
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+    document.body.setAttribute('data-theme', sw.dataset.theme);
+    localStorage.setItem('theme', sw.dataset.theme);
+  });
+});
+
+const fontSize = document.getElementById('fontSize');
+fontSize.addEventListener('input', e => {
+  root.style.setProperty('--font-size', e.target.value + 'px');
+  document.getElementById('fsVal').textContent = e.target.value;
+  localStorage.setItem('fontSize', e.target.value);
+});
+
+document.getElementById('fontFamily').addEventListener('change', e => {
+  root.style.setProperty('--font-family', e.target.value);
+  localStorage.setItem('fontFamily', e.target.value);
+});
+
+function toggleWide(){
+  const sb = document.getElementById('sidebar');
+  sb.style.display = document.getElementById('wideMode').checked ? 'none' : '';
+}
+
+function toggleFullscreen(){
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  } else {
+    document.exitFullscreen();
+  }
+}
+document.getElementById('btnFull').addEventListener('click', toggleFullscreen);
+
+function toggleAllCollapse(){
+  const blocks = document.querySelectorAll('.collapsible');
+  const anyOpen = [...blocks].some(b => !b.classList.contains('collapsed'));
+  blocks.forEach(b => b.classList.toggle('collapsed', anyOpen));
+}
+
+document.querySelectorAll('.collapsible > h2').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('collapsed'));
+});
+
+(function loadSettings(){
+  const t = localStorage.getItem('theme');
+  if (t) {
+    document.body.setAttribute('data-theme', t);
+    document.querySelectorAll('.swatch').forEach(s => {
+      s.classList.toggle('active', s.dataset.theme === t);
+    });
+  }
+  const fs = localStorage.getItem('fontSize');
+  if (fs) {
+    fontSize.value = fs;
+    root.style.setProperty('--font-size', fs + 'px');
+    document.getElementById('fsVal').textContent = fs;
+  }
+  const ff = localStorage.getItem('fontFamily');
+  if (ff) {
+    root.style.setProperty('--font-family', ff);
+    document.getElementById('fontFamily').value = ff;
+  }
+})();
+
+const searchBox = document.getElementById('searchBox');
+const btnSearch = document.getElementById('btnSearch');
+btnSearch.addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  searchBox.focus();
+});
+searchBox.addEventListener('input', () => {
+  const term = searchBox.value.trim().toLowerCase();
+  document.querySelectorAll('main .block').forEach(block => {
+    const head = block.querySelector('h2');
+    const body = block.querySelector('[data-lang]:not([hidden])');
+    const txt = ((head ? head.textContent : '') + ' ' + (body ? body.textContent : '')).toLowerCase();
+    block.style.display = !term || txt.includes(term) ? '' : 'none';
+  });
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('toTop').classList.toggle('show', window.scrollY > 400);
+});
+
+/* ================= bilingual engine ================= */
+const URL_LANG = new URLSearchParams(location.search).get('lang');
+let LANG = URL_LANG ? (URL_LANG === 'en' ? 'en' : 'ar') : ((localStorage.getItem('lang') === 'en') ? 'en' : 'ar');
+const TXT = {
+  ar: { search:'ابحث في المحتوى...', title:'السلامة والصحة المهنية - مراجعة شاملة', lang:'EN' },
+  en: { search:'Search the content...', title:'Occupational Safety and Health - Complete Review', lang:'ع' }
+};
+function L(){ return TXT[LANG]; }
+
+function applyLang(lang){
+  LANG = (lang === 'en') ? 'en' : 'ar';
+  const d = document.documentElement;
+  d.setAttribute('lang', LANG);
+  d.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+  document.querySelectorAll('.t-ar').forEach(e => e.hidden = LANG !== 'ar');
+  document.querySelectorAll('.t-en').forEach(e => e.hidden = LANG !== 'en');
+  document.querySelectorAll('[data-lang]').forEach(e => e.hidden = e.getAttribute('data-lang') !== LANG);
+  document.querySelectorAll('[data-en-title]').forEach(el => {
+    el.setAttribute('title', (LANG === 'en') ? el.getAttribute('data-en-title') : el.getAttribute('data-ar-title'));
+  });
+  document.getElementById('searchBox').placeholder = L().search;
+  document.getElementById('langLabel').textContent = L().lang;
+  document.title = L().title;
+  localStorage.setItem('lang', LANG);
+}
+document.getElementById('btnLang').addEventListener('click', () => {
+  applyLang(LANG === 'ar' ? 'en' : 'ar');
+});
+applyLang(LANG);
+
+document.querySelectorAll('nav.sidebar a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    document.querySelectorAll('nav.sidebar a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
