@@ -1,4 +1,4 @@
-const CACHE = 'safety-v1';
+const CACHE = 'safety-v2';
 const CORE = ['./', './index.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
