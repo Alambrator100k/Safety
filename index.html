@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>السلامة والصحة المهنية - مراجعة شاملة</title>
+<meta name="theme-color" content="#b45309">
+<title>السلامة والصحة المهنية في الزراعة - مراجعة شاملة</title>
 <style>
 :root {
   --bg: #f6f5f1;
@@ -243,171 +244,1552 @@ html[dir="rtl"] .settings-panel.open { transform: translateX(0); }
 html[lang="en"] body { font-family: var(--font-family); }
 .feedback .ico { width: 15px; height: 15px; margin-inline-end: .3rem; }
 
-/* ---- solved-answers rendering + language blocks ---- */
+/* ---- solved-answer rendering ---- */
 [hidden] { display: none !important; }
 .option.static { cursor: default; }
 .option.static:hover { border-color: var(--border); }
 .option.static.correct:hover { border-color: var(--success); }
+.option .ltr { font-weight: 700; flex: none; }
 .answer {
   border-inline-start: 3px solid var(--success);
   background: rgba(5,150,105,.07);
   border-radius: 9px; padding: .55rem .8rem; margin-top: .55rem; font-size: .95rem;
 }
 .answer strong { color: var(--success); }
+.why { color: var(--muted); font-size: .86rem; margin-top: .3rem; line-height: 1.7; }
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .72rem; font-weight: 600; padding: .1rem .5rem;
+  border-radius: 999px; border: 1px dashed var(--border);
+  color: var(--muted); background: rgba(180,83,9,.06);
+  margin-top: .45rem;
+}
+.chip .ico { width: 13px; height: 13px; }
+.sol-note { color: var(--muted); font-size: .88rem; margin-bottom: 1rem; }
+.qref { color: var(--muted); font-size: .82rem; margin-top: 1rem; }
+.qref .ico { width: 12px; height: 12px; }
+blockquote {
+  border-inline-start: 3px solid var(--border); padding: .2rem 0 .2rem .8rem;
+  color: var(--muted); font-size: .9rem; margin: .7rem 0;
+}
 [data-theme="dark"] .answer { background: rgba(52,211,153,.09); }
-.sol-note { color: var(--muted); font-size: .9rem; margin-bottom: .9rem; }
 </style>
 </head>
 <body data-theme="light">
 
 <header>
-  <h1><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="t-ar">السلامة والصحة المهنية — مراجعة شاملة</span><span class="t-en" hidden>Occupational Safety and Health — Complete Review</span></h1>
-  <button class="icon-btn" id="btnSearch" title="بحث" data-ar-title="بحث" data-en-title="Search" aria-label="بحث"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-  <button class="icon-btn" id="btnFull" title="ملء الشاشة" data-ar-title="ملء الشاشة" data-en-title="Fullscreen" aria-label="ملء الشاشة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
-  <button class="icon-btn lang-btn" id="btnLang" title="اللغة / Language" aria-label="Language / اللغة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="langLabel">EN</span></button>
-  <button class="icon-btn" id="btnSettings" title="الإعدادات" data-ar-title="الإعدادات" data-en-title="Settings" aria-label="الإعدادات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <h1><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>السلامة والصحة المهنية في الزراعة — مراجعة شاملة</span></h1>
+  <button class="icon-btn" id="btnSearch" title="بحث" aria-label="بحث"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+  <button class="icon-btn" id="btnFull" title="ملء الشاشة" aria-label="ملء الشاشة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button class="icon-btn" id="btnSettings" title="الإعدادات" aria-label="الإعدادات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
 </header>
 
 <div class="layout">
   <nav class="sidebar" id="sidebar">
-    <a href="#sec1"><span class="t-ar">1. مقدمة</span><span class="t-en" hidden>1. Introduction</span></a>
-    <a href="#sec2"><span class="t-ar">2. المخاطر المهنية</span><span class="t-en" hidden>2. Occupational Hazards</span></a>
-    <a href="#sec3"><span class="t-ar">3. معدات الوقاية</span><span class="t-en" hidden>3. Protective Equipment</span></a>
-    <a href="#sec4"><span class="t-ar">4. الحوادث والإصابات</span><span class="t-en" hidden>4. Accidents and Injuries</span></a>
-    <a href="#sec5"><span class="t-ar">5. حل الأسئلة</span><span class="t-en" hidden>5. Solved Questions</span></a>
+    <a href="#sec1">1. ما هي السلامة والصحة المهنية؟ وأهدافها</a>
+    <a href="#sec2">2. الأرقام التي تثبت خطورة القطاع الزراعي</a>
+    <a href="#sec3">3. المصطلحات الأساسية الثلاثة (خطر / ضرر / عرضة للخطر)</a>
+    <a href="#sec4">4. خطوات تقييم المخاطر الخمس (نظرة عامة)</a>
+    <a href="#sec5">5. الخطوة 1 بالتفصيل: تحديد الأخطار</a>
+    <a href="#sec6">6. الخطوة 2 بالتفصيل: تقييم المخاطر وترتيبها</a>
+    <a href="#sec7">7. الخطوة 3: الإجراءات الضابطة للمخاطر (6 إجراءات بالترتيب)</a>
+    <a href="#sec8">8. أنواع الأخطار السبعة بحسب طبيعتها</a>
+    <a href="#sec9">9. الأخطار الشائعة في الزراعة (لماذا الزراعة خطرة؟)</a>
+    <a href="#sec10">10. النظافة العامة والشخصية وغسل اليدين</a>
+    <a href="#sec11">11. معدات السلامة ومعدات الحماية الشخصية في الزراعة</a>
+    <a href="#sec12">12. أحزمة السلامة وحبال الإنقاذ (العمل في المرتفعات)</a>
+    <a href="#sec13">13. الإسعافات الأولية وحقيبة الإسعاف</a>
+    <a href="#sec14">14. مكافحة الحرائق والطفايات اليدوية</a>
+    <a href="#sec15">15. الأخطار الكيميائية: من أين تأتي وكيف نتعامل معها</a>
+    <a href="#sec16">16. أثر المواد الكيميائية على البيئة والإنسان</a>
+    <a href="#sec17">17. أعراض التسمم والعوامل التي يعتمد عليها</a>
+    <a href="#sec18">18. المبيدات: الملصقات وفئات السمية والغسل الثلاثي (موضوع غير موجود في ملفات الشرح)</a>
+    <a href="#sec19">19. الأخطار الميكانيكية</a>
+    <a href="#sec20">20. الأخطار البيولوجية</a>
+    <a href="#sec21">21. الأخطار الفيزيائية (الضوضاء والحرارة والشمس)</a>
+    <a href="#sec22">22. الأخطار الأرغونومية</a>
+    <a href="#sec23">23. الأخطار الكهربائية</a>
+    <a href="#sec24">24. الأخطار النفسية الاجتماعية</a>
+    <a href="#sec25">25. القوانين والمعادلات والأرقام التي تُسأل عنها</a>
+    <a href="#sec29">29. ملخص سريع للمراجعة (آخر ساعة قبل الامتحان)</a>
+    <a href="#sec30">30. قاموس المصطلحات (عربي / إنجليزي)</a>
   </nav>
 
   <main id="main">
     <input type="text" class="search-box" id="searchBox" placeholder="ابحث في المحتوى...">
 
     <section class="block collapsible" id="sec1">
-      <h2><span class="t-ar">1. مقدمة: إيه هي السلامة والصحة المهنية</span><span class="t-en" hidden>1. Introduction: What Is Occupational Safety and Health</span></h2>
+      <h2>1. ما هي السلامة والصحة المهنية؟ وأهدافها</h2>
       <div class="collapsible-body">
-        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
-        <p><strong>التعريف:</strong> السلامة والصحة المهنية هي مجموعة الإجراءات والقواعد اللي بتحمي الإنسان من <span class="highlight">مخاطر بيئة العمل</span> وتحافظ على صحته وسلامته أثناء أداء شغله.</p>
-        <h3>أهمية الموضوع</h3>
-        <ul>
-          <li>الوقاية من الحوادث والإصابات.</li>
-          <li>الحفاظ على صحة العامل على المدى الطويل.</li>
-          <li>زيادة الإنتاجية وتقليل الخسائر.</li>
-        </ul></div>
-        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
-        <p><strong>Definition:</strong> Occupational safety and health is the set of measures and rules that protect people from <span class="highlight">workplace hazards</span> and keep them healthy and safe while doing their job.</p>
-        <h3>Why it matters</h3>
-        <ul>
-          <li>Preventing accidents and injuries.</li>
-          <li>Protecting the worker's long-term health.</li>
-          <li>Raising productivity and cutting losses.</li>
-        </ul></div>
+        <p><strong>التعريف:</strong> السلامة والصحة المهنية (Occupational Safety and Health) مجال يهتم بسلامة العمال والعاملات وصحتهم ورفاههم.</p>
+        <p><strong>الأهداف الثلاثة الرئيسية:</strong></p>
+        <ol><li>صون وتعزيز صحة العمال وقدرتهم على العمل.</li><li>تحسين بيئة العمل بما يعزز السلامة والصحة.</li><li>تطوير منظمات وثقافات العمل باتجاه تعزيز الصحة والسلامة.</li></ol>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: م1</p>
       </div>
     </section>
     <section class="block collapsible" id="sec2">
-      <h2><span class="t-ar">2. المخاطر المهنية وأنواعها</span><span class="t-en" hidden>2. Occupational Hazards and Their Types</span></h2>
+      <h2>2. الأرقام التي تثبت خطورة القطاع الزراعي</h2>
       <div class="collapsible-body">
-        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
-        <p>المخاطر المهنية هي كل سبب ممكن يؤدي لإصابة أو مرض للعامل، وبتتقسم حسب طبيعتها لعدة أنواع.</p>
-        <div class="table-wrap">
-        <table>
-          <tr><th>النوع</th><th>أمثلة</th></tr>
-          <tr><td><strong>مخاطر طبيعية</strong></td><td>الحرارة، الرطوبة، الضوضاء، الإضاءة.</td></tr>
-          <tr><td><strong>مخاطر ميكانيكية</strong></td><td>الآلات المتحركة، السقوط، الاصطدام.</td></tr>
-          <tr><td><strong>مخاطر كيميائية</strong></td><td>الأبخرة، الغازات، المواد السامة.</td></tr>
-        </table>
-        </div></div>
-        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
-        <p>Occupational hazards are anything that can injure a worker or make them ill, and they are grouped by their nature.</p>
-        <div class="table-wrap">
-        <table>
-          <tr><th>Type</th><th>Examples</th></tr>
-          <tr><td><strong>Physical</strong></td><td>Heat, humidity, noise, lighting.</td></tr>
-          <tr><td><strong>Mechanical</strong></td><td>Moving machinery, falls, collisions.</td></tr>
-          <tr><td><strong>Chemical</strong></td><td>Vapours, gases, toxic substances.</td></tr>
-        </table>
-        </div></div>
+        <ul><li><strong>2.78 مليون</strong> شخص يموتون سنوياً بسبب وظائفهم حول العالم.</li><li>أكثر من <strong>374 مليون</strong> شخص يتعرضون سنوياً لإصابة أو مرض من الحوادث المرتبطة بالعمل.</li><li>الزراعة من <strong>أخطر القطاعات</strong>: حوالي <strong>نصف</strong> الحوادث المميتة في أماكن العمل تصيب عمال الزراعة.</li><li>تحسين السلامة والصحة المهنية والقضاء على تعرض الأطفال للعمل الخطر يمكّن المنتجين الزراعيين من استخدام الشباب <strong>بصورة قانونية</strong> في سن <strong>14 إلى 17</strong> عاماً.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س1، س2، س3، ص1</p>
       </div>
     </section>
     <section class="block collapsible" id="sec3">
-      <h2><span class="t-ar">3. معدات الوقاية الشخصية</span><span class="t-en" hidden>3. Personal Protective Equipment</span></h2>
+      <h2>3. المصطلحات الأساسية الثلاثة (خطر / ضرر / عرضة للخطر)</h2>
       <div class="collapsible-body">
-        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
-        <p>معدات الوقاية الشخصية هي آخر خط دفاع بين العامل والخطر، وبتُستخدم بعد ما تفشل الوسائل الهندسية في السيطرة على الخطر.</p>
-        <ul>
-          <li>خوذة الرأس لحماية الرأس من السقوط.</li>
-          <li>نظارة وواقي الوجه لحماية العين.</li>
-          <li>قفازات وأحذية سلامة.</li>
-        </ul></div>
-        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
-        <p>Personal protective equipment is the last line of defence between the worker and the hazard, used after engineering controls have failed to control it.</p>
-        <ul>
-          <li>A helmet to protect the head from falling objects.</li>
-          <li>Goggles and a face shield to protect the eyes.</li>
-          <li>Gloves and safety shoes.</li>
-        </ul></div>
+        <div class="table-wrap"><table>
+<tr><th>المصطلح</th><th>التعريف</th><th>مثال (السلك الكهربائي)</th></tr>
+<tr><td><strong>الخطر (Hazard)</strong></td><td>أي شيء لديه القدرة على إحداث ضرر: مواد العمل، معدات العمل، مستلزمات العمل، أو ممارسات العمل التي قد تسبب ضرراً</td><td>السلك الكهربائي المكشوف</td></tr>
+<tr><td><strong>الضرر (Harm)</strong></td><td>نتيجة أو عاقبة خطر لم تتم السيطرة عليه: إصابات، أمراض، أضرار بالبيئة أو المنشآت أو المعدات</td><td>صدمة كهربائية أو حروق</td></tr>
+<tr><td><strong>العرضة للخطر / المخاطر (Risk)</strong></td><td>احتمال تضرر الإنسان أو البيئة أو الممتلكات أو المنشآت إذا تم التعرض لخطر معين</td><td>ملامسة العامل للسلك المكشوف</td></tr>
+</table></div>
+        <p><strong>نقطتان مهمتان للامتحان:</strong></p>
+        <ul><li>الأخطار ترتبط <strong>بطبيعة العملية المحددة</strong>، أما المخاطر فتختلف تبعاً <strong>لمستوى السيطرة</strong> عليها.</li><li>السيطرة الصحيحة على التعرض للأخطار تخفض المخاطر إلى <strong>مستويات مقبولة</strong>.</li><li>كلمة «العرضة للخطر» تساوي كلمة «المخاطر»، وهما نفس الشيء.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س4، س5، ص2، ص3، م2</p>
       </div>
     </section>
     <section class="block collapsible" id="sec4">
-      <h2><span class="t-ar">4. الحوادث والإصابات المهنية</span><span class="t-en" hidden>4. Occupational Accidents and Injuries</span></h2>
+      <h2>4. خطوات تقييم المخاطر الخمس (نظرة عامة)</h2>
       <div class="collapsible-body">
-        <div data-lang="ar"><p style="color:var(--muted)">(محتوى مؤقت — هيتم استبداله بمحتوى المادة النهائي)</p>
-        <p>الحادث المهني هو حدث مفاجئ غير متوقع بيحصل أثناء العمل وبيسبب إصابة أو خسارة في الأرواح أو المعدات.</p>
-        <h3>أسباب الحوادث</h3>
-        <ul>
-          <li>أسباب شخصية: الإهمال وعدم الالتزام بالتعليمات.</li>
-          <li>أسباب فنية: عطل في المعدات أو سوء التصميم.</li>
-        </ul></div>
-        <div data-lang="en" hidden><p style="color:var(--muted)">(Temporary placeholder content — will be replaced with the final material.)</p>
-        <p>An occupational accident is a sudden, unexpected event during work that causes injury or loss of life or equipment.</p>
-        <h3>Causes of accidents</h3>
-        <ul>
-          <li>Personal causes: negligence and ignoring instructions.</li>
-          <li>Technical causes: equipment failure or poor design.</li>
-        </ul></div>
+        <ol><li>تحديد أخطار مكان العمل.</li><li>تقييم المخاطر وترتيبها حسب الأولوية.</li><li>تحديد إجراءات ضبط المخاطر واتخاذ قرار بشأنها.</li><li>اتخاذ الإجراءات وتطبيقها لضبط المخاطر.</li><li>تسجيل النتائج والرصد والمراجعة والتحديث عند الضرورة.</li></ol>
+        <blockquote>الخطوة الأولى دائماً هي <strong>تحديد الأخطار</strong>، والخطوة الأخيرة هي <strong>التسجيل والمراجعة</strong> (فلا يصح إهمالها).</blockquote>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س6، ص4، م3</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec5">
+      <h2>5. الخطوة 1 بالتفصيل: تحديد الأخطار</h2>
+      <div class="collapsible-body">
+        <p><strong>الهدف منها:</strong></p>
+        <ul><li>تحديد الأخطار التي قد تضر بسلامة أو صحة العمال.</li><li>تحديد الأنشطة التي قد تضر بسلامة العامل أو صحته.</li><li>تحديد الأنشطة الخطرة.</li><li>تحديد <strong>عدد العمال المعرضين للخطر في كل منها، وعمرهم، وجنسهم</strong>.</li><li>ترتيب المخاطر حسب الأولويات.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: ص5</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec6">
+      <h2>6. الخطوة 2 بالتفصيل: تقييم المخاطر وترتيبها</h2>
+      <div class="collapsible-body">
+        <p><strong>الأسئلة الثلاثة التي يجيب عنها التقييم:</strong></p>
+        <ol><li>ما احتمال أن يؤدي هذا الخطر إلى إصابة أو ضرر؟</li><li>ما شدة الإصابة المحتملة؟</li><li>كم شخصاً معرض للضرر؟</li></ol>
+        <p><strong>المعادلة:</strong> العرضة للخطر = احتمال وقوع الضرر × شدة الضرر (تفصيلها في القسم الثاني: القوانين).</p>
+        <p><strong>الجدول (المصدر: منظمة الأغذية والزراعة FAO / الأمم المتحدة ومنظمة العمل الدولية 2017):</strong></p>
+        <div class="table-wrap"><table>
+<tr><th>احتمال وقوع الضرر ↓ / شدة الضرر →</th><th>خفيف</th><th>متوسط</th><th>كبير</th></tr>
+<tr><td>مستبعد جداً</td><td>منخفض جداً</td><td>منخفض جداً</td><td>منخفض</td></tr>
+<tr><td>مستبعد</td><td>منخفض جداً</td><td>منخفض</td><td>متوسط</td></tr>
+<tr><td>محتمل</td><td>منخفض</td><td>متوسط</td><td>مرتفع</td></tr>
+<tr><td>محتمل جداً</td><td>متوسط</td><td>مرتفع</td><td>مرتفع جداً</td></tr>
+</table></div>
+        <p><strong>الخلاصة:</strong> كلما زاد الاحتمال وزادت الشدة، ارتفع مستوى الخطر، وارتفعت أولوية التدخل.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س5، ص2، ص3، م2، م3</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec7">
+      <h2>7. الخطوة 3: الإجراءات الضابطة للمخاطر (6 إجراءات بالترتيب)</h2>
+      <div class="collapsible-body">
+        <p>الترتيب هنا <strong>مهم جداً</strong> في الامتحان:</p>
+        <ol><li><strong>القضاء على المخاطر واستبدالها</strong> (مثال: استبدال مادة خطرة بأخرى أقل خطورة).</li><li><strong>الأدوات والتكنولوجيا والمعدات والهندسة</strong> (ضوابط هندسية).</li><li><strong>التنظيم والممارسات والمعلومات والتدريب</strong> بشأن العمل الآمن (ضوابط إدارية).</li><li><strong>النظافة والرفاهية</strong>.</li><li><strong>مراقبة الصحة</strong>.</li><li><strong>معدات الحماية الشخصية (PPE)</strong>، وهي <strong>خط الدفاع السادس والأخير</strong>، لا الأول.</li></ol>
+        <blockquote>فهم السبب: PPE لا تمنع الخطر، بل تحمي العامل منه فقط، ولذلك تُستخدم بعد استنفاد كل ما يمكن فعله هندسياً وتنظيمياً.</blockquote>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س7، س8</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec8">
+      <h2>8. أنواع الأخطار السبعة بحسب طبيعتها</h2>
+      <div class="collapsible-body">
+        <div class="table-wrap"><table>
+<tr><th>النوع</th><th>معناه بإيجاز</th><th>أمثلة</th></tr>
+<tr><td>كيميائية (Chemical)</td><td>مواد كيميائية تضر بالجسم أو البيئة</td><td>المبيدات، الأسمدة، الغازات</td></tr>
+<tr><td>ميكانيكية (Mechanical)</td><td>آلات وأدوات حادة أو متحركة</td><td>المنجل، المقص، المنشار، الجرار، المضخات، السلالم</td></tr>
+<tr><td>بيولوجية (Biological)</td><td>كائنات حية مجهرية وبكتيريا وفيروسات وطفيليات</td><td>التيتانوس، الجمرة الخبيثة، اللشمانيا</td></tr>
+<tr><td>فيزيائية (Physical)</td><td>عوامل طاقة في بيئة العمل</td><td>الضوضاء، الحرارة، البرودة، أشعة الشمس</td></tr>
+<tr><td>أرغونومية (Ergonomic)</td><td>سوء تطابق العمل مع جسم الإنسان</td><td>رفع الأحمال، الحركات المتكررة، الوضعيات غير المريحة</td></tr>
+<tr><td>كهربائية (Electrical)</td><td>تيار كهربائي ومصادره</td><td>المولدات، الأسلاك، المقابس</td></tr>
+<tr><td>نفسية اجتماعية (Psychosocial)</td><td>ضغوط نفسية واجتماعية في العمل</td><td>ساعات العمل الطويلة، العزلة، التحرش، سوء المعاملة</td></tr>
+</table></div>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س42، ص48</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec9">
+      <h2>9. الأخطار الشائعة في الزراعة (لماذا الزراعة خطرة؟)</h2>
+      <div class="collapsible-body">
+        <ul><li>ساعات العمل الطويلة.</li><li>رفع أحمال ثقيلة.</li><li>التعرض لدرجات حرارة مرتفعة.</li><li>المواد الكيميائية (المبيدات وغيرها).</li><li>المعدات والآلات الخطرة والأدوات الحادة.</li><li>التحرش والعنف.</li><li>الحركات المتكررة.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س35، ص48</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec10">
+      <h2>10. النظافة العامة والشخصية وغسل اليدين</h2>
+      <div class="collapsible-body">
+        <p><strong>النظافة العامة والشخصية من أهم الإجراءات الضابطة للمخاطر:</strong></p>
+        <ul><li>غسل اليدين والوجه بالماء والصابون في كل مرة.</li><li>الأكل والشرب <strong>فقط</strong> بعد غسل اليدين والوجه.</li><li>غسل الخضار جيداً بالماء و<strong>الخل</strong> للتعقيم.</li><li>الاستحمام في نهاية يوم العمل.</li></ul>
+        <p><strong>لا تأكل ولا تشرب ولا تدخن أثناء استخدام المبيدات الحشرية، واحفظ الطعام في مكان آمن بعيداً عن المبيدات.</strong></p>
+        <p><strong>غسل اليدين (منظمة الصحة العالمية): الزمن الكلي 40 إلى 60 ثانية، والخطوات 0 إلى 11:</strong></p>
+        <div class="table-wrap"><table>
+<tr><th>الخطوة</th><th>العمل</th></tr>
+<tr><td>0</td><td>بلل يديك بالماء</td></tr>
+<tr><td>1</td><td>ضع كمية من الصابون تغطي سطح اليد</td></tr>
+<tr><td>2</td><td>باطن اليد بباطن اليد الأخرى</td></tr>
+<tr><td>3</td><td>باطن اليد اليمنى على ظهر اليد اليسرى مع تداخل الأصابع، والعكس</td></tr>
+<tr><td>4</td><td>باطن اليد بباطن اليد الأخرى مع تداخل الأصابع</td></tr>
+<tr><td>5</td><td>ظهر الأصابع بباطن اليد الأخرى والأصابع مضمومة</td></tr>
+<tr><td>6</td><td>الدعك الدائري للإبهام الأيمن ثم الأيسر</td></tr>
+<tr><td>7</td><td>الدعك الدائري للأمام والخلف بأصابع اليد اليمنى لباطن اليسرى، والعكس</td></tr>
+<tr><td>8</td><td>شطف اليدين بماء جاري</td></tr>
+<tr><td>9</td><td>تجفيف اليدين باستخدام فوطة نظيفة أحادية الاستخدام</td></tr>
+<tr><td>10</td><td>إغلاق صنبور المياه باستخدام فوطة نظيفة أحادية الاستخدام</td></tr>
+<tr><td>11</td><td>يدك آمنة الآن</td></tr>
+</table></div>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س9، س10، س11، ص6، ص7، ص8</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec11">
+      <h2>11. معدات السلامة ومعدات الحماية الشخصية في الزراعة</h2>
+      <div class="collapsible-body">
+        <p><strong>لماذا نستخدمها؟</strong> لحماية العمال والعاملات من الإصابات، وللشعور بالأمان أثناء العمل.</p>
+        <p><strong>معدات الحماية الشخصية الواردة في المادة:</strong></p>
+        <ul><li>ثوب حماية.</li><li>كمامة.</li><li>قفازات (كفوف زراعية).</li><li>أحذية أو جوارب وجزمة.</li><li>قبعة.</li><li>نظارات وقاية.</li><li>حماية السمع (غطاء للأذنين).</li></ul>
+        <p><strong>ملاحظة للامتحان:</strong> معدات الحماية الشخصية هي <strong>الإجراء الضابط السادس والأخير</strong> (انظر القسم 7)، فلا تُقدَّم على القضاء على الخطر أو الضوابط الهندسية.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س8، س25، س26، س27، س28</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec12">
+      <h2>12. أحزمة السلامة وحبال الإنقاذ (العمل في المرتفعات)</h2>
+      <div class="collapsible-body">
+        <p><strong>معدات الحماية من السقوط:</strong> أحزمة السلامة وحبال الإنقاذ.</p>
+        <p><strong>خطوات ارتداء الحزام (6 خطوات):</strong></p>
+        <ol><li>امسك الحزام بالحلقة الخلفية <strong>D</strong> ورجّه للسماح للأشرطة بأن تقع من مكانها.</li><li>ضع ذراعك من خلال أحزمة الكتف بما يضمن بقاء الشريط بدون لف.</li><li>تأكد من وجود الحلقة <strong>D في منتصف الظهر بين عظام الكتف</strong>، ثم عدّل أحزمة الكتف بحيث يوضع حزام الحوض الفرعي تحت الأرداف.</li><li>اسحب كل حزام فخذ من خلال الساقين واربط المشبك واضبط الشد حسب الضرورة.</li><li>قم بتوصيل حزام الصدر واضبطه بحيث تتمركز أحزمة الكتف على كل كتف وتشد.</li><li>بعد ربط جميع الأشرطة، اشدّها بحيث يكون الحزام مريحاً ولا يضغط أو يقيّد الحركة.</li></ol>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س12</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec13">
+      <h2>13. الإسعافات الأولية وحقيبة الإسعاف</h2>
+      <div class="collapsible-body">
+        <ul><li>حقيبة الإسعافات الأولية هدفها <strong>رعاية أولية وفورية للجروح</strong>، والهدف منها <strong>الحفاظ على الحياة ومنع تفاقم الحالة</strong>.</li><li>في حالة الحاجة إلى مستشفى: <strong>دع شخصاً يطلب الإسعاف على رقم 140</strong> ويبلغهم بتفاصيل الحادثة وحالة المريض وعنوان ومكان المصاب.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س13، ص9</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec14">
+      <h2>14. مكافحة الحرائق والطفايات اليدوية</h2>
+      <div class="collapsible-body">
+        <p><strong>خطوات استخدام طفاية الحريق (4 خطوات بالترتيب):</strong></p>
+        <ol><li>اسحب <strong>مسمار الأمان</strong>.</li><li>وجّه الخرطوم إلى <strong>قاعدة الحريق</strong>.</li><li>اضغط على المفتاح.</li><li>حرّك الطفاية من جانب لآخر.</li></ol>
+        <p><strong>عند نشوب حريق:</strong> اتصل فوراً بطوارئ <strong>فوج الإطفاء على رقم 175</strong>، وحدّد موقع الحريق، ثم اذكر اسمك.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س14، س15، س16، ص10</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec15">
+      <h2>15. الأخطار الكيميائية: من أين تأتي وكيف نتعامل معها</h2>
+      <div class="collapsible-body">
+        <p><strong>المحاور الأربعة التي تُدرس بها الأخطار الكيميائية:</strong></p>
+        <ol><li>مصدرها.</li><li>أثرها على البيئة والإنسان.</li><li>طرق الوقاية.</li><li>المعالجة.</li></ol>
+        <p><strong>أنواع المواد الكيميائية المستخدمة في الزراعة:</strong> غاز، بودرة، حبيبات، سائل.</p>
+        <p><strong>المبيدات:</strong> مبيدات حشرات، فطريات، أعشاب، يرقات، بيوض، أسماك، قوارض. <strong>الأسمدة الكيميائية:</strong> ذوّابة أو مركّبات، والمخصّبات.</p>
+        <p><strong>الحل المقترح للمشكلة:</strong> الاستخدام السليم للمواد مع مراعاة إرشادات السلامة الذاتية، بعد أن أدرك المزارعون النتائج الملحوظة وزيادة نسبة التسمم.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: ص11</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec16">
+      <h2>16. أثر المواد الكيميائية على البيئة والإنسان</h2>
+      <div class="collapsible-body">
+        <p><strong>على البيئة:</strong> تراكم المواد السامة في التربة والمياه والهواء، وتراكمها في الزرع، مما يسبب <strong>أمراضاً مزمنة وحادة</strong>.</p>
+        <p><strong>على الإنسان نوعان:</strong></p>
+        <div class="table-wrap"><table>
+<tr><th>النوع</th><th>ماذا يعني؟</th><th>زمن الظهور</th></tr>
+<tr><td><strong>آثار مزمنة (Chronic)</strong></td><td>يستغرق ظهورها وقتاً أطول، ويصعب في بعض الأحيان ربطها بالمواد الكيميائية الزراعية</td><td>طويل ومتأخر</td></tr>
+<tr><td><strong>آثار حادة (Acute)</strong></td><td>تظهر بسرعة بعد التعرض</td><td>خلال يوم أو يومين بعد التعرض</td></tr>
+</table></div>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س17، ص12، ص13</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec17">
+      <h2>17. أعراض التسمم والعوامل التي يعتمد عليها</h2>
+      <div class="collapsible-body">
+        <p><strong>أعراض التسمم تعتمد على الكميات الممتصة خلال فترة زمنية معينة.</strong></p>
+        <ul><li>الجسم يتمتع بالقدرة على إزالة كميات <strong>صغيرة</strong> من المواد السامة عن طريق <strong>التنفس (الزفير) أو البول أو إفرازات الجسم</strong>.</li><li>إذا <strong>تجاوزت</strong> كمية المادة السامة الممتصة ما يمكن للجسم القضاء عليه، فسيجمع الجسم المادة، ويحدث <strong>التسمم</strong>.</li></ul>
+        <p><strong>حدوث التسمم يعتمد على ثلاثة عوامل:</strong></p>
+        <ol><li>تركيز المنتج.</li><li>الكمية الممتصة.</li><li>نوع المواد السامة فيه.</li></ol>
+        <blockquote>أي شيء خارج هذه الثلاثة (مثل لون عبوة المبيد) لا علاقة له بحدوث التسمم.</blockquote>
+        <p><strong>الآثار والأعراض:</strong> غثيان، رجفة، شعور بالضعف، إسهال، تعرق، صداع، دوخة، إغماء (ومنها الحروق).</p>
+        <p><strong>الإصابة المهيجة (الجلد والعينين):</strong></p>
+        <ul><li>السبب: تركيز المادة + حساسية الأنسجة المتضررة.</li><li>الأعراض: شعور لاذع في الجلد أو العينين.</li><li>في حال عدم علاجها: تتطور إلى <strong>تقرحات أو تقشير الجلد</strong>.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س17، س18، س19، ص14</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec18">
+      <h2>18. المبيدات: الملصقات وفئات السمية والغسل الثلاثي (موضوع غير موجود في ملفات الشرح)</h2>
+      <div class="collapsible-body">
+        <p><strong>تنبيه مهم:</strong> هذا الجزء (فئات السمية Ia وIb وII وIII وIV، كلمات التحذير على الملصق، الغسل المكرر الثلاثي، المواد الماصة للانسكاب، العلاج الأولي حسب طريق التعرض، ترتيب لبس القفاز والثوب) <strong>لم يرد في ملفات الشرح الثلاثة</strong>، ولا في الملخص. وهو موجود في <strong>قائمة الأنشطة الطلابية</strong> (البنود 9 إلى 13) وفي أسئلة المراجعة (س20 إلى س31، وص15 إلى ص30، وم4 إلى م6).</p>
+        <p><strong>ما يجب فعله:</strong> يُذاكر من مصدر المحاضرة أو يسأل الدكتور عنه، ثم يُحدَّث هذا القسم. الإجابات المرجّحة لهذه الأسئلة موجودة في بنك الأسئلة تحت هذا الموقع، وكلها معلّمة بعلامة «راجعها مع المحاضرة».</p>
+        <p><strong>أما ما ورد فعلاً في الملفات عن التعامل مع المبيدات فهو:</strong></p>
+        <ul><li>لا تأكل ولا تشرب ولا تدخن أثناء استخدام المبيدات الحشرية.</li><li>احفظ الطعام في مكان آمن بعيداً عن المبيدات.</li><li>الاستخدام السليم للمواد مع مراعاة إرشادات السلامة الذاتية.</li><li>أعراض التسمم وآثاره (القسم 17).</li></ul>
+        <blockquote><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>تنبيه:</strong> السلايدات المرفقة تذكر <strong>أسماء</strong> أنواع الأخطار السبعة فقط دون تفاصيلها. تفاصيل الأقسام 19 إلى 24 التالية مبنية على التعريفات القياسية ومنطق المادة، وتحتاج تأكيداً من شرح الدكتور قبل استخدامها في الفيديو.</blockquote>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س20 إلى س31، ص15 إلى ص30، م4، م5، م6</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec19">
+      <h2>19. الأخطار الميكانيكية</h2>
+      <div class="collapsible-body">
+        <p><strong>مصادرها في الزراعة:</strong> الجرارات الزراعية، السلالم، مضخات رفع المياه، الآلات الدوارة، والآلات والأدوات الحادة (المنجل، المقص، المنشار).</p>
+        <p><strong>آثارها على الإنسان:</strong></p>
+        <div class="table-wrap"><table>
+<tr><th>النوع</th><th>أمثلتها</th></tr>
+<tr><td><strong>آثار مباشرة</strong></td><td>البتر، السحق، الكسور، التواءات المفاصل، الجروح والتمزقات</td></tr>
+<tr><td><strong>آثار غير مباشرة</strong></td><td>فقدان السمع، آلام الظهر، الإعاقة الجسدية</td></tr>
+</table></div>
+        <p><strong>الوقاية:</strong> الحصول على التدريب الكافي، واتباع كتيب الإرشادات، واستخدام الآمن من الأدوات.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س35، س36، ص31، ص32، ص33، م7</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec20">
+      <h2>20. الأخطار البيولوجية</h2>
+      <div class="collapsible-body">
+        <p><strong>التعريف:</strong> التأثير السلبي لبعض الكائنات الحية المجهرية (بكتيريا وفيروسات وطفيليات وفطريات) على جسم الإنسان.</p>
+        <p><strong>أبرز الأمراض:</strong></p>
+        <ul><li><strong>الكزاز (التيتانوس):</strong> ينتقل إلى الإنسان نتيجة ملامسة التربة الملوثة.</li><li><strong>الجمرة الخبيثة:</strong> من الأمراض المرتبطة بالحيوانات.</li><li><strong>الحمى المالطية وحمى الخنازير:</strong> تنقلها الحيوانات الأليفة والبرية والطيور إلى الإنسان.</li><li><strong>أمراض الطفيليات:</strong> اللشمانيا، داء الصفر، الدودة الشصية.</li><li><strong>الأمراض الجلدية:</strong> الالتهابات الفطرية والحساسية.</li></ul>
+        <p><strong>الوقاية:</strong> إجراء فحوصات التحري بانتظام، والتثقيف الصحي، والنظافة الشخصية.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س37، س38، س39، س40، ص35، ص36، ص37، م8</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec21">
+      <h2>21. الأخطار الفيزيائية (الضوضاء والحرارة والشمس)</h2>
+      <div class="collapsible-body">
+        <p><strong>الضوضاء:</strong></p>
+        <ul><li>تُقاس قوة الصوت بوحدة <strong>الديسيبل (dB)</strong>.</li><li>الحد المسموح به للإنسان لمدة <strong>ثماني ساعات</strong> دون ضرر للسمع: <strong>90 ديسيبل</strong>.</li><li>المنشار الآلي عند تشغيله ليوم عمل كامل يصدر حوالي <strong>100 ديسيبل</strong> (أعلى من الحد المسموح).</li><li>الوقاية: حماية السمع (غطاء للأذنين)، وتقليل زمن التعرض.</li></ul>
+        <p><strong>الحرارة والبرودة:</strong> الإجهاد الحراري، ضربة الشمس، قضمة الصقيع، وكلها <strong>آثار للأخطار الفيزيائية</strong>.</p>
+        <p><strong>الشمس:</strong> يُنصح بتجنب التعرض الشديد للشمس بين <strong>12 ظهراً و4 بعد الظهر</strong>، وارتداء القبعات عند الخروج نهاراً.</p>
+        <p><strong>الرطوبة:</strong> الاستبدال الفوري للملابس الرطبة يقي من بعض الأخطار الفيزيائية.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س32، س33، س34، س41، س42، ص34، ص38، ص39</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec22">
+      <h2>22. الأخطار الأرغونومية</h2>
+      <div class="collapsible-body">
+        <p><strong>التعريف:</strong> عوامل فيزيائية في بيئة العمل تضر بـ<strong>نظام العضلات والعظام</strong>.</p>
+        <p><strong>مصادرها:</strong> رفع الأحمال الثقيلة، الحركات المتكررة، الوقوف في وضعية غير مريحة، الانحناء لفترات طويلة.</p>
+        <p><strong>طرق الوقاية الثلاثة:</strong></p>
+        <ol><li><strong>هندسية:</strong> أجهزة رفع الأشياء الثقيلة، تعديل مكان العمل وأدواته.</li><li><strong>إدارية:</strong> ضبط جدول العمل، تناوب العمال، رفع الحمل الثقيل بواسطة شخصين، والتوقف عن العمل 5 دقائق كل ساعة عمل للقيام بحركات التمدد.</li><li><strong>معدات الحماية الشخصية:</strong> دعامات وأحزمة الظهر وغيرها.</li></ol>
+        <p><strong>خطوات رفع الحمل الثقيل بشكل صحيح:</strong></p>
+        <ul><li>ثني الساقين (وليس الظهر).</li><li>إبقاء الظهر مفروداً ومستقيماً.</li><li>حمل الجسم بالقرب منك.</li><li>عدم الدوران المفاجئ بالجذع أثناء الحمل.</li></ul>
+        <p><strong>من تمارين الوقاية:</strong> رفع الكتفين إلى الأذنين لمدة 10 ثوان ثم إرجاعهما إلى وضع البداية.</p>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س43، س44، س45، س46، ص40، ص41، ص42، ص43، ص44، م9</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec23">
+      <h2>23. الأخطار الكهربائية</h2>
+      <div class="collapsible-body">
+        <p><strong>المصادر في المزرعة:</strong> المولدات، الأسلاك، مقابس الكهرباء.</p>
+        <p><strong>الآثار:</strong> تزيد من احتمالية حدوث الحرائق والانفجارات، وقد تسبب الموت.</p>
+        <p><strong>طرق الوقاية:</strong></p>
+        <ul><li><strong>التأريض:</strong> توصيل المعدات بمجمع أرضي.</li><li>وضع الأسلاك في مواسير معزولة من الداخل.</li><li>إحاطة المناطق الكهربائية وتسييجها (طريقة الحراسة).</li><li>الصيانة الدورية للكهربائيات.</li><li>وضع إرشادات تحذيرية.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س47، س48، ص45، ص46، ص47</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec24">
+      <h2>24. الأخطار النفسية الاجتماعية</h2>
+      <div class="collapsible-body">
+        <p><strong>المصادر:</strong> ساعات العمل الطويلة، العزلة، سوء المعاملة، التحرش، الاستغلال الجنسي.</p>
+        <p><strong>الآثار على العامل:</strong> الاكتئاب، الأرق، مشاكل في الذاكرة، التعب المزمن، الصداع، المشاكل العاطفية.</p>
+        <p><strong>الوقاية وتحسين بيئة العمل:</strong></p>
+        <ul><li>تقديم رعاية خاصة للعاملين الجدد.</li><li>وضع العامل المناسب في المكان المناسب له نفسياً.</li><li>تقليل ساعات العمل الطويلة ومنع العزلة والعنف والتحرش.</li></ul>
+        <p class="qref"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/></svg> عليه أسئلة: س49، س50، ص48، ص49، ص50، م10</p>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec25">
+      <h2>25. القوانين والمعادلات والأرقام التي تُسأل عنها</h2>
+      <div class="collapsible-body">
+        <h3>القانون الأول: العرضة للخطر (المخاطر)</h3>
+        <p><strong>الصيغة:</strong> العرضة للخطر = احتمال وقوع الضرر × شدة الضرر <strong>بالرموز:</strong> R = P × S</p>
+        <div class="table-wrap"><table>
+<tr><th>الرمز</th><th>معناه</th><th>الوحدة / القياس</th></tr>
+<tr><td>R</td><td>العرضة للخطر (Risk)</td><td>مستوى وصفي: منخفض جداً / منخفض / متوسط / مرتفع / مرتفع جداً</td></tr>
+<tr><td>P</td><td>احتمال وقوع الضرر (Probability)</td><td>وصفي: مستبعد جداً / مستبعد / محتمل / محتمل جداً (أو نسبة من 0 إلى 1)</td></tr>
+<tr><td>S</td><td>شدة الضرر (Severity)</td><td>وصفي: خفيف / متوسط / كبير</td></tr>
+</table></div>
+        <p><strong>خطوات الحساب:</strong></p>
+        <ol><li>حدّد الخطر.</li><li>قدّر احتمال وقوع الضرر (P).</li><li>قدّر شدة الضرر لو وقع (S).</li><li>اضرب P × S، ثم اقرأ مستوى الخطر من جدول التقييم.</li><li>رتّب المخاطر حسب الأولوية وابدأ بالأعلى.</li></ol>
+        <p><strong>ملاحظة:</strong> العملية <strong>ضرب</strong> لا جمع ولا طرح ولا قسمة. والعلاقة طردية: احتمال أعلى أو شدة أكبر = خطر أعلى.</p>
+        <h3>الأرقام والمعايير التي تُسأل عنها</h3>
+        <div class="table-wrap"><table>
+<tr><th>البند</th><th>الرقم/الوحدة</th><th>التفصيل</th></tr>
+<tr><td>الوفيات السنوية بسبب الوظائف</td><td>2.78 مليون شخص</td><td>حول العالم</td></tr>
+<tr><td>الإصابات والأمراض السنوية</td><td>أكثر من 374 مليون شخص</td><td>من الحوادث المرتبطة بالعمل</td></tr>
+<tr><td>نسبة الحوادث المميتة في الزراعة</td><td>نصف الحوادث المميتة</td><td>الزراعة من أخطر القطاعات</td></tr>
+<tr><td>سن العمل القانوني للشباب</td><td>14 إلى 17 عاماً</td><td>بعد تحسين السلامة ومنع عمل الأطفال الخطر</td></tr>
+<tr><td>زمن غسل اليدين</td><td>40 إلى 60 ثانية</td><td>12 خطوة (مرقّمة من 0 إلى 11)</td></tr>
+<tr><td>خطوات تقييم المخاطر</td><td>5 خطوات</td><td>تبدأ بتحديد الأخطار وتنتهي بالتسجيل والمراجعة</td></tr>
+<tr><td>الإجراءات الضابطة</td><td>6 إجراءات</td><td>PPE هي السادسة والأخيرة</td></tr>
+<tr><td>خطوات ارتداء حزام السلامة</td><td>6 خطوات</td><td>الحلقة D في منتصف الظهر بين عظام الكتف</td></tr>
+<tr><td>خطوات استخدام الطفاية</td><td>4 خطوات</td><td>تبدأ بسحب مسمار الأمان</td></tr>
+<tr><td>رقم الإسعاف</td><td>140</td><td>يُبلَّغ بتفاصيل الحادثة وحالة المريض والعنوان</td></tr>
+<tr><td>رقم طوارئ الإطفاء</td><td>175</td><td>حدّد الموقع ثم اذكر اسمك</td></tr>
+<tr><td>وحدة قياس الصوت</td><td>الديسيبل dB</td><td>حد 8 ساعات = 90 dB</td></tr>
+<tr><td>صوت المنشار الآلي</td><td>حوالي 100 dB</td><td>ليوم عمل كامل</td></tr>
+<tr><td>تجنب الشمس</td><td>12 ظهراً إلى 4 بعد الظهر</td><td>للوقاية من الأخطار الفيزيائية</td></tr>
+<tr><td>التمدد الأرغونومي</td><td>5 دقائق كل ساعة عمل</td><td>توقف عن العمل وتمدد</td></tr>
+<tr><td>تمرين الكتفين</td><td>10 ثوان</td><td>رفع الكتفين للأذنين ثم الإرجاع</td></tr>
+</table></div>
+        
       </div>
     </section>
 
-    <section class="block" id="sec5">
-      <h2><span class="t-ar">5. حل أسئلة المراجعة</span><span class="t-en" hidden>5. Solved Review Questions</span></h2>
-      <div data-lang="ar">
-        <p class="sol-note">كل أسئلة المراجعة محلولة هنا، والإجابة الصحيحة ظاهرة تحت كل سؤال.</p>
+    <section class="block" id="sec26">
+      <h2>26. حل أسئلة الاختيار من متعدد (50)</h2>
+      <p class="sol-note">كل الأسئلة محلولة والإجابة الصحيحة معلّمة. 20 إجابة مؤكدة من ملفات الشرح، والباقي عليه علامة «راجعها مع المحاضرة».</p>
       <div class="quiz-card">
-        <div class="q"><span class="num">1</span>(سؤال مؤقت) السلامة والصحة المهنية تهدف إلى:</div>
-        <div class="option static"><span>زيادة الأرباح فقط</span></div>
-        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>حماية العامل من مخاطر العمل</span></div>
-        <div class="option static"><span>تقليل عدد العمال</span></div>
-        <div class="option static"><span>تأخير الإنتاج</span></div>
-        <div class="answer"><strong>الإجابة:</strong> حماية العامل من مخاطر العمل.</div>
-      </div>
-      <div class="quiz-card">
-        <div class="q"><span class="num">2</span>(سؤال مؤقت) معدات الوقاية الشخصية هي خط الدفاع الأول ضد الخطر.</div>
-        <div class="option static"><span>صح</span></div>
-        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>خطأ</span></div>
-        <div class="answer"><strong>الإجابة:</strong> خطأ — هي آخر خط دفاع، وبتُستخدم بعد الوسائل الهندسية.</div>
+        <div class="q"><span class="num">1</span>يبلغ عدد الأشخاص الذين يموتون سنوياً بسبب وظائفهم حول العالم حوالي:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>1.5 مليون شخص</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>2.78 مليون شخص</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>4.2 مليون شخص</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>5 مليون شخص</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. 2.78 مليون شخص</div>
+          <div class="why">السبب: السلايد يذكر 2.78 مليون شخص يموتون سنوياً بسبب وظائفهم.</div>
+          
+        </div>
       </div>
       <div class="quiz-card">
-        <div class="q"><span class="num">3</span>(سؤال مؤقت) عرّف الحادث المهني.</div>
-        <div class="answer"><strong>الإجابة:</strong> حدث مفاجئ غير متوقع يقع أثناء العمل ويسبب إصابة أو خسارة في الأرواح أو المعدات.</div>
-      </div>
-      </div>
-      <div data-lang="en" hidden>
-        <p class="sol-note">Every review question is solved here, with the correct answer shown under each one.</p>
-      <div class="quiz-card">
-        <div class="q"><span class="num">1</span>(Placeholder question) Occupational safety and health aims to:</div>
-        <div class="option static"><span>Raising profit only</span></div>
-        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>Protecting the worker from workplace hazards</span></div>
-        <div class="option static"><span>Cutting the number of workers</span></div>
-        <div class="option static"><span>Delaying production</span></div>
-        <div class="answer"><strong>Answer:</strong> Protecting the worker from workplace hazards.</div>
+        <div class="q"><span class="num">2</span>نسبة الحوادث المميتة في أماكن العمل التي تصيب عمال الزراعة سنوياً تبلغ حوالي:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>ربع الحوادث</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>ثلث الحوادث</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>نصف الحوادث</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>ثلاثة أرباع الحوادث</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. نصف الحوادث</div>
+          <div class="why">السبب: السلايد: نصف الحوادث المميتة في أماكن العمل تصيب عمال الزراعة.</div>
+          
+        </div>
       </div>
       <div class="quiz-card">
-        <div class="q"><span class="num">2</span>(Placeholder question) Personal protective equipment is the first line of defence against a hazard.</div>
-        <div class="option static"><span>True</span></div>
-        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span>False</span></div>
-        <div class="answer"><strong>Answer:</strong> False — it is the last line of defence, used after engineering controls.</div>
+        <div class="q"><span class="num">3</span>تحسين السلامة والصحة المهنية والقضاء على تعرض الأطفال للعمل الخطر يمكّن المنتجين الزراعيين من استخدام الشباب بصورة قانونية في سن:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>10 - 13 عاماً</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>14 - 17 عاماً</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>18 - 20 عاماً</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>12 - 15 عاماً</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. 14 - 17 عاماً</div>
+          <div class="why">السبب: السلايد: استخدام الشباب قانونياً في سن 14 إلى 17 عاماً.</div>
+          
+        </div>
       </div>
       <div class="quiz-card">
-        <div class="q"><span class="num">3</span>(Placeholder question) Define an occupational accident.</div>
-        <div class="answer"><strong>Answer:</strong> A sudden, unexpected event during work that causes injury or loss of life or equipment.</div>
+        <div class="q"><span class="num">4</span>يُعرَّف (الخطر) في السلامة المهنية بأنه:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>نتيجة أو عاقبة حادث لم تتم السيطرة عليه</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>احتمال تضرر الإنسان أو الممتلكات</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>أي شيء لديه القدرة على إحداث ضرر</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>معدات الوقاية الشخصية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. أي شيء لديه القدرة على إحداث ضرر</div>
+          <div class="why">السبب: الخطر = أي شيء لديه القدرة على إحداث ضرر (أما نتيجة الحادث فهي الضرر).</div>
+          
+        </div>
       </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">5</span>المعادلة الصحيحة لحساب (العرضة للخطر / المخاطر) هي:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>احتمال وقوع الضرر + شدة الضرر</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>احتمال وقوع الضرر ÷ شدة الضرر</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>احتمال وقوع الضرر × شدة الضرر</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>شدة الضرر - احتمال وقوع الضرر</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. احتمال وقوع الضرر × شدة الضرر</div>
+          <div class="why">السبب: المعادلة في السلايد: العرضة للخطر = احتمال وقوع الضرر × شدة الضرر.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">6</span>الخطوة الأولى في عملية تقييم المخاطر هي:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>تحديد الإجراءات الضابطة</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>تحديد أخطار مكان العمل</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>تسجيل النتائج والمراجعة</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>ترتيب المخاطر حسب الأولوية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. تحديد أخطار مكان العمل</div>
+          <div class="why">السبب: الخطوة الأولى في تقييم المخاطر هي تحديد أخطار مكان العمل.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">7</span>يُصنف الإجراء (استبدال المواد الخطرة بأخرى أقل خطورة) ضمن الخطوة رقم (...) من الإجراءات الضابطة للمخاطر:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>(1) القضاء على المخاطر واستبدالها</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>(3) التنظيم والممارسات والتدريب</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>(5) مراقبة الصحة</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>(6) معدات الحماية الشخصية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. (1) القضاء على المخاطر واستبدالها</div>
+          <div class="why">السبب: الإجراء الأول هو القضاء على المخاطر واستبدالها، ومنه استبدال المواد الخطرة بأقل خطورة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">8</span>تُعد (معدات الحماية الشخصية) خط الدفاع رقم (...) في هرم الإجراءات الضابطة للمخاطر:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الأول</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>الثاني</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الرابع</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">د.</span><span>السادس والأخير</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> د. السادس والأخير</div>
+          <div class="why">السبب: معدات الحماية الشخصية هي الإجراء الضابط السادس والأخير في الترتيب.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">9</span>الزمن الكلي الموصى به لغسل اليدين بالماء والصابون هو:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>10 - 20 ثانية</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>20 - 30 ثانية</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>40 - 60 ثانية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>دقيقتان على الأقل</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. 40 - 60 ثانية</div>
+          <div class="why">السبب: السلايد: الزمن الكلي لغسل اليدين من 40 إلى 60 ثانية.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">10</span>لتعقيم الخضار جيداً قبل تناولها، ينُصح بغسلها بالماء و:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الصابون</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>الكلور المركز</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>الخل</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الملح الخشن فقط</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. الخل</div>
+          <div class="why">السبب: السلايد: غسل الخضار جيداً بالماء والخل للتعقيم.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">11</span>في الخطوة الأخيرة (رقم 10) من غسل اليدين، يجب إغلاق صنبور المياه باستخدام:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>اليد اليمنى مباشرة</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>المرفق</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>فوطة نظيفة أحادية الاستخدام</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الملابس</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. فوطة نظيفة أحادية الاستخدام</div>
+          <div class="why">السبب: الخطوة 10: إغلاق صنبور المياه باستخدام فوطة نظيفة أحادية الاستخدام.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">12</span>عند ارتداء حزام السلامة للعمل في المرتفعات، يجب أن تكون الحلقة (D) موجودة في:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>منتصف الصدر</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>منتصف الظهر بين عظام الكتف</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>أسفل الحوض</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>جانب الفخذ الأيمن</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. منتصف الظهر بين عظام الكتف</div>
+          <div class="why">السبب: الخطوة 3: الحلقة D في منتصف الظهر بين عظام الكتف.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">13</span>الرقم المخصص لطلب الإسعاف في الحالات الطارئة (كما ورد في المحاضرة) هو:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>123</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>140</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>175</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>112</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. 140</div>
+          <div class="why">السبب: السلايد: دع شخصاً يطلب الإسعاف على رقم 140.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">14</span>الرقم المخصص لطوارئ فوج الإطفاء عند نشوب حريق (كما ورد في المحاضرة) هو:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>175</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>140</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>180</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>911</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. 175</div>
+          <div class="why">السبب: السلايد: اتصل بطوارئ فوج الإطفاء على رقم 175.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">15</span>الخطوة الأولى عند استخدام طفاية الحريق اليدوية هي:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الضغط على المفتاح</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>تحريك الطفاية من جانب لآخر</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>سحب مسمار الأمان</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>توجيه الخرطوم لأعلى اللهب</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. سحب مسمار الأمان</div>
+          <div class="why">السبب: الخطوة الأولى في استخدام الطفاية: اسحب مسمار الأمان.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">16</span>عند استخدام طفاية الحريق، يجب توجيه الخرطوم نحو:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>قمة اللهب</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>منتصف الدخان</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>قاعدة الحريق</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الجدران المحيطة</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. قاعدة الحريق</div>
+          <div class="why">السبب: الخطوة الثانية: وجّه الخرطوم إلى قاعدة الحريق.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">17</span>الآثار الصحية الحادة للمواد الكيميائية يظهر تأثيرها عادةً خلال:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>عدة سنوات</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>يوم أو يومين بعد التعرض</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>شهرين إلى ستة أشهر</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>لا تظهر لها أعراض واضحة</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. يوم أو يومين بعد التعرض</div>
+          <div class="why">السبب: السلايد: الآثار الحادة تظهر خلال يوم أو يومين بعد التعرض.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">18</span>أي من العوامل التالية لا يعتمد عليه حدوث التسمم بالمواد الكيميائية؟:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>تركيز المنتج</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>الكمية الممتصة</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>نوع المواد السامة فيه</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">د.</span><span>لون عبوة المبيد</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> د. لون عبوة المبيد</div>
+          <div class="why">السبب: العوامل ثلاثة فقط: تركيز المنتج، الكمية الممتصة، نوع المواد السامة؛ ولون العبوة ليس منها.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">19</span>في حال عدم علاج الإصابة المهيجة للجلد والعينين الناتجة عن المبيدات، فإنها قد تتطور إلى:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>تقرحات أو تقشير الجلد</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>فقدان السمع</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>ارتفاع درجة الحرارة فقط</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>التواء في المفاصل</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. تقرحات أو تقشير الجلد</div>
+          <div class="why">السبب: السلايد: عدم علاج الإصابة المهيجة يؤدي إلى تقرحات أو تقشير الجلد.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">20</span>الفئة (Ia) في تصنيف سمية المبيدات تعني أن المبيد:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>عملياً غير سام</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>قليل السمية</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>معتدل السمية</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">د.</span><span>سام للغاية (Extremely toxic)</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> د. سام للغاية (Extremely toxic)</div>
+          <div class="why">السبب: فئات السمية غير مذكورة في الملفات. المرجّح أن Ia هي الأعلى سمية (سام للغاية).</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">21</span>كلمة التحذير (CAUTION - أخذ الحذر) على ملصق المبيد تقابل فئة السمية:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>سام للغاية (Ia)</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>سام جداً (Ib)</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>قليل السمية (III)</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>معتدل السمية (II)</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. قليل السمية (III)</div>
+          <div class="why">السبب: كلمات التحذير غير مذكورة في الملفات. المرجّح أن CAUTION تقابل الفئة III (قليل السمية).</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">22</span>في حالة انسكاب المواد الكيميائية على الأرض، يجب وضع مادة ماصة مثل:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الماء الساخن</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>الرمل الجاف</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الكحول</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>أوراق الشجر الرطبة</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. الرمل الجاف</div>
+          <div class="why">السبب: الانسكاب والمواد الماصة غير مذكورة في الملفات. المرجّح الرمل الجاف.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">23</span>عند القيام بطريقة (الغسل المكرر الثلاثي) لأوعية المبيدات الفارغة، يضُاف الماء في كل مرة حتى ملء:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>الربع (1/4)</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>النصف (1/2)</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>ثلاثة أرباع (3/4)</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الوعاء بالكامل</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. الربع (1/4)</div>
+          <div class="why">السبب: الغسل المكرر الثلاثي غير مذكور في الملفات. المرجّح الملء حتى الربع (1/4).</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">24</span>في طريقة الغسل الثلاثي، يجب هز الوعاء بعد إغلاقه لمدة:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>10 ثوان</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>30 ثانية</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>دقيقتين</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>5 دقائق</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. 30 ثانية</div>
+          <div class="why">السبب: الغسل الثلاثي غير مذكور في الملفات. المرجّح هز الوعاء 30 ثانية.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">25</span>من شروط واقي الجهاز التنفسي الفعاّل عند التعامل مع غبار وأبخرة المبيدات أن يكون مزوداً بـ:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>قطعة قماش مبللة</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>فلتر</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>نظارة شمسية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>غطاء للأذنين</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. فلتر</div>
+          <div class="why">السبب: الملفات تذكر «كمامة» فقط دون تفاصيل. المرجّح أن الواقي الفعال مزود بفلتر.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">26</span>تُعد نظارات الوقاية المجهزة بفتحات تهوية على الجانبين مفضلة لأنها:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>أًغلى ثمنا</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>أقل عرضة لتشكل ضباب على العينين</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>تمنع سماع الضجيج</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>تحمي من السقوط</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. أقل عرضة لتشكل ضباب على العينين</div>
+          <div class="why">السبب: تفاصيل نظارات الوقاية غير مذكورة. المرجّح أن فتحات التهوية تقلل الضباب على العينين.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">27</span>عند ارتداء القفازات الطويلة للوقاية من المبيدات، يجب لبسها:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>تحت أكمام المعطف</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>فوق المعطف</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>دون ارتداء معطف</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>فوق قفازات قماشية سميكة</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. فوق المعطف</div>
+          <div class="why">السبب: ترتيب لبس القفاز غير مذكور. المرجّح أن القفاز الطويل يُلبس فوق كم المعطف.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">28</span>عند ارتداء الأحذية الواقية (الجزمة) أثناء العمل بالمبيدات، يجب وضع ثوب الحماية:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>داخل الحذاء</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>فوق الحذاء</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>مربوطاً عند الركبة</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>مقطوعاً عند الكاحل</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. فوق الحذاء</div>
+          <div class="why">السبب: ترتيب لبس الثوب غير مذكور. المرجّح أن الثوب يُلبس فوق الحذاء.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">29</span>العلاج الأولي العام في حالة التسمم عن طريق الجهاز الهضمي هو:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>تعريض المصاب للشمس</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>التقيؤ وشرب الحليب</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>غسل اليدين بالماء والخل</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>إعطاء المصاب قهوة أو شاي فقط</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. التقيؤ وشرب الحليب</div>
+          <div class="why">السبب: العلاج الأولي حسب طريق التعرض غير مذكور. المرجّح التقيؤ وشرب الحليب.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">30</span>العلاج الأولي العام في حالة التسمم عن طريق الجلد هو:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>اًلتقيؤ فورا</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>غسل الأيدي مراراً وشرب منبهات كالقهوة والشاي</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>استنشاق بخار الماء</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>ربط مكان التلوث بإحكام</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. غسل الأيدي مراراً وشرب منبهات كالقهوة والشاي</div>
+          <div class="why">السبب: غير مذكور في الملفات. المرجّح غسل الأيدي مراراً وشرب المنبهات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">31</span>العلاج الأولي العام في حالة التسمم عن طريق الجهاز التنفسي هو:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>تأمين هواء نظيف مفعم بالأوكسجين</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>شرب كمية كبيرة من الحليب</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>إعطاء مسكنات للألم</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>تغطية أنف المصاب بقطعة قماش</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. تأمين هواء نظيف مفعم بالأوكسجين</div>
+          <div class="why">السبب: غير مذكور في الملفات. المرجّح تأمين هواء نظيف مفعم بالأوكسجين.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">32</span>تُقاس قوة الصوت الصادر عن الآلات والمعدات الزراعية بوحدة:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الواط (Watt)</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>الديسيبل (dB)</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الفولت (Volt)</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الكيلوجرام (Kg)</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. الديسيبل (dB)</div>
+          <div class="why">السبب: الملف يذكر «حماية السمع» فقط دون وحدة القياس. المرجّح الديسيبل (dB) وهو الثابت لقياس الصوت.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">33</span>مًقياس الصوت المسموح به للإنسان لمدة ثماني ساعات دون التسبب بضرر للسمع هو عادة:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>50 db</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>70 db</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>90 db</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>120 db</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. 90 db</div>
+          <div class="why">السبب: حد الـ90 ديسيبل لثماني ساعات غير مذكور في الملفات. المرجّح 90 dB.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">34</span>تبلغ قوة الصوت التي قد يصدرها المنشار الآلي عند تشغيله ليوم عمل كامل حوالي:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>80 db</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>90 db</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>100 db</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>120 db</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. 100 db</div>
+          <div class="why">السبب: قيمة صوت المنشار الآلي غير مذكورة في الملفات. المرجّح 100 dB.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">35</span>أي من الآتي يعُد من (الأخطار الميكانيكية) الناتجة عن الآلات الحادة؟:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>المضخات والسلالم</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>المنجل والمقص والمنشار</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الجمرة الخبيثة</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>ساعات العمل الطويلة</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. المنجل والمقص والمنشار</div>
+          <div class="why">السبب: الملف يذكر «المعدات والآلات الخطرة والأدوات الحادة» ضمن أخطار الزراعة، والمنجل والمقص والمنشار أدوات حادة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">36</span>يعُد فقدان السمع وآلام الظهر والإعاقة الجسدية من الآثار (...) للأخطار الميكانيكية:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>المباشرة</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>غير المباشرة</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الكيميائية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>البيولوجية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. غير المباشرة</div>
+          <div class="why">السبب: تقسيم الآثار إلى مباشرة وغير مباشرة غير مذكور في الملفات. المرجّح أن فقدان السمع وآلام الظهر والإعاقة غير مباشرة.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">37</span>تعُرف (الأخطار البيولوجية) بأنها التأثير السلبي لـ:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>التيار الكهربائي العالي</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>الآلات الدوارة</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>بعض الكائنات الحية المجهرية على جسم الإنسان</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الإجهاد الحراري</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. بعض الكائنات الحية المجهرية على جسم الإنسان</div>
+          <div class="why">السبب: السلايد يذكر اسم «بيولوجية» فقط دون تعريف. المرجّح أن التعريف هو تأثير الكائنات الحية المجهرية.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">38</span>أي من الأمراض التالية ينتقل إلى الإنسان نتيجة ملامسة التربة الملوثة؟:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>إنفلونزا الطيور</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>الكزاز (التيتانوس)</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>داء الكلب</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>السل البقري</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. الكزاز (التيتانوس)</div>
+          <div class="why">السبب: الأمراض البيولوجية غير مفصلة في الملفات. المرجّح التيتانوس من التربة الملوثة.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">39</span>يصُنف كل من (اللشمانيا، داء الصفر، الدودة الشصية) ضمن:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الأمراض الجلدية</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>أمراض الطفيليات</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الأمراض الميكانيكية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الأخطار الأرغونومية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. أمراض الطفيليات</div>
+          <div class="why">السبب: غير مذكور في الملفات. المرجّح أن اللشمانيا وداء الصفر والدودة الشصية أمراض طفيليات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">40</span>أي من الأمراض التالية يعُد من الأمراض المرتبطة بالحيوانات؟:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>الجمرة الخبيثة</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>ضربة الشمس</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>قضمة الصقيع</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الأرق المزمن</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. الجمرة الخبيثة</div>
+          <div class="why">السبب: غير مذكور في الملفات. المرجّح أن الجمرة الخبيثة من الأمراض المرتبطة بالحيوانات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">41</span>الفترة التي ينُصح فيها بتجنب التعرض الشديد للشمس للوقاية من الأخطار الفيزيائية هي ما بين:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>8 صباحاً و10 صًباحا</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>10 صباحاً و12 ظًهرا</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>12 ظهراً و4 بعد الظهر</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>4 بعد الظهر و6 مًساء</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. 12 ظهراً و4 بعد الظهر</div>
+          <div class="why">السبب: توقيت تجنب الشمس غير مذكور في الملفات. المرجّح 12 ظهراً إلى 4 بعد الظهر.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">42</span>يعُد (الإجهاد الحراري وضربة الشمس وقضمة الصقيع) من آثار:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الأخطار الكيميائية</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>الأخطار الفيزيائية</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الأخطار الكهربائية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الأخطار النفسية الاجتماعية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. الأخطار الفيزيائية</div>
+          <div class="why">السبب: أمثلة الأخطار الفيزيائية غير مذكورة. المرجّح أن الحرارة والبرودة من الأخطار الفيزيائية.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">43</span>الأخطار الأرغونومية هي عوامل فيزيائية في بيئة العمل تضر بـ:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الجهاز التنفسي</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>الجهاز الهضمي</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>نظام العضلات والعظام</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>حاسة السمع</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. نظام العضلات والعظام</div>
+          <div class="why">السبب: تعريف الأرغونومية غير مذكور (الاسم فقط). المرجّح أنها تضر بنظام العضلات والعظام.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">44</span>يصُنف إجراء (رفع الأحمال الثقيلة من قبل شخصين وتناوب العمال) ضمن:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الضوابط الهندسية</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>الضوابط الإدارية</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>معدات الحماية الشخصية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الإجراءات الكيميائية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. الضوابط الإدارية</div>
+          <div class="why">السبب: تصنيف الضوابط غير مذكور في الملفات. المرجّح أن تناوب العمال ورفع الحمل بشخصين ضوابط إدارية.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">45</span>عند رفع حمل ثقيل بشكل صحيح، يجب أن يكون الظهر:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>منحنياً للأمام</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>مائلاً للجانب</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>مًفروداً ومستقيما</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>ملتوياً أثناء الدوران</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. مًفروداً ومستقيما</div>
+          <div class="why">السبب: خطوات رفع الحمل غير مذكورة. المرجّح أن الظهر يكون مفروداً ومستقيماً مع ثني الساقين.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">46</span>للوقاية من الأخطار الأرغونومية، يُفضّل التوقف عن العمل والقيام بحركات التمدد لمدة 5 دقائق كل:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>نصف ساعة</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>ساعة عمل</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>3 ساعات عمل</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>نهاية اليوم فقط</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. ساعة عمل</div>
+          <div class="why">السبب: مدة التمدد وتكراره غير مذكورة. المرجّح 5 دقائق كل ساعة عمل.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">47</span>يقُصد بـ (التأريض) كطريقة للوقاية من الأخطار الكهربائية:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>وضع الأسلاك في مواسير معزولة</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>إحاطة المناطق الكهربائية وتسييجها</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>توصيل المعدات بمجمع أرضي</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>وضع إرشادات تحذيرية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. توصيل المعدات بمجمع أرضي</div>
+          <div class="why">السبب: التأريض غير مذكور في الملفات. المرجّح أنه توصيل المعدات بمجمع أرضي.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">48</span>من مصادر الأخطار الكهربائية في المزرعة:</div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">أ.</span><span>المولدات والأسلاك ومقابس الكهرباء</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>المبيدات الحشرية</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الحشرات السامة</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الحركات المتكررة</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> أ. المولدات والأسلاك ومقابس الكهرباء</div>
+          <div class="why">السبب: مصادر الأخطار الكهربائية غير مذكورة. المرجّح المولدات والأسلاك والمقابس.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">49</span>يعُد كل من (العزلة، وسوء المعاملة، والتحرش) من مصادر:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>الأخطار الميكانيكية</span></div>
+        <div class="option static"><span class="ltr">ب.</span><span>الأخطار الفيزيائية</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ج.</span><span>الأخطار النفسية الاجتماعية</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>الأخطار البيولوجية</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ج. الأخطار النفسية الاجتماعية</div>
+          <div class="why">السبب: تصنيف العزلة والتحرش غير مذكور (الملف يذكر التحرش والعنف ضمن الأخطار الشائعة فقط). المرجّح نفسية اجتماعية.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">50</span>أي من الآتي يُعد من آثار الأخطار النفسية الاجتماعية على العامل؟:</div>
+        <div class="option static"><span class="ltr">أ.</span><span>قضمة الصقيع</span></div>
+        <div class="option static correct"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--success)"><path d="M20 6 9 17l-5-5"/></svg><span class="ltr">ب.</span><span>الاكتئاب والأرق ومشاكل في الذاكرة</span></div>
+        <div class="option static"><span class="ltr">ج.</span><span>الكسور والتمزقات</span></div>
+        <div class="option static"><span class="ltr">د.</span><span>تقشير الجلد</span></div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> ب. الاكتئاب والأرق ومشاكل في الذاكرة</div>
+          <div class="why">السبب: آثار الأخطار النفسية الاجتماعية غير مذكورة. المرجّح الاكتئاب والأرق ومشاكل الذاكرة.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec27">
+      <h2>27. حل أسئلة الصح والخطأ (50)</h2>
+      <p class="sol-note">كل الأسئلة محلولة. 13 إجابة مؤكدة من ملفات الشرح، والباقي عليه علامة «راجعها مع المحاضرة».</p>
+      <div class="quiz-card">
+        <div class="q"><span class="num">1</span>يتعرض أكثر من 374 مليون شخص سنوياً للإصابة أو المرض من خلال الحوادث المرتبطة بالعمل.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: السلايد: أكثر من 374 مليون شخص يتعرضون سنوياً لإصابة أو مرض.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">2</span>تختلف الأخطار بطبيعة العملية المحددة، بينما المخاطر تختلف تبعاً لمستوى السيطرة عليها.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الأخطار ترتبط بطبيعة العملية، والمخاطر تختلف حسب مستوى السيطرة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">3</span>إذا تمت السيطرة على التعرض للأخطار بصورة صحيحة، تنخفض المخاطر إلى مستويات .مقبولة.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: السيطرة الصحيحة تخفض المخاطر إلى مستويات مقبولة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">4</span>لا يشترط تسجيل النتائج أو المراجعة عند إجراء تقييم المخاطر في مكان العمل.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: الخطوة الخامسة هي تسجيل النتائج والرصد والمراجعة، فهي مطلوبة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">5</span>من أهداف تحديد أخطار مكان العمل معرفة عدد العمال المعرضين للخطر وعمرهم وجنسهم.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: من أهداف تحديد الأخطار معرفة العدد والعمر والجنس.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">6</span>تُعد النظافة العامة والشخصية واحدة من أهم الإجراءات الضابطة للمخاطر.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: السلايد: النظافة العامة والشخصية من أهم الإجراءات الضابطة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">7</span>يُسمح بتناول الطعام والشراب في الحقل أثناء استخدام المبيدات الحشرية بشرط غسل الوجه .فقط.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: يُمنع الأكل والشرب أثناء استخدام المبيدات مطلقاً، لا بشرط غسل الوجه.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">8</span>عند غسل اليدين، يجب تجفيف اليدين باستخدام فوطة قماشية مشتركة بين جميع العمال.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: التجفيف بفوطة نظيفة أحادية الاستخدام، لا فوطة مشتركة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">9</span>الهدف من حقيبة الإسعافات الأولية هو الحفاظ على الحياة ومنع تفاقم الحالة.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: السلايد: الهدف الحفاظ على الحياة ومنع تفاقم الحالة.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">10</span>يمكن استخدام الماء لإطفاء جميع أنواع الحرائق في المزرعة بما فيها حرائق الكهرباء.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: الماء لا يُستخدم في حرائق الكهرباء، لكن الملفات لا تنص على ذلك صراحة.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">11</span>تشمل المواد الكيميائية الزراعية المبيدات الحشرية ومبيدات الفطريات والأعشاب والأسمدة .الكيميائية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: السلايد: المبيدات الحشرية والفطرية والأعشاب والأسمدة الكيميائية.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">12</span>يستطيع جسم الإنسان التخلص من كميات صغيرة من المواد السامة عن طريق الزفير أو .البول أو إفرازات الجسم.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الجسم يزيل الكميات الصغيرة بالزفير أو البول أو إفرازات الجسم.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">13</span>الآثار المزمنة للمواد الكيميائية يسهل دائماً ربطها فوراً بالمواد الكيميائية الزراعية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: السلايد: الآثار المزمنة يستغرق ظهورها وقتاً ويصعب أحياناً ربطها.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">14</span>الغثيان والرجفة والإسهال والتعرق والدوخة والإغماء من أعراض التسمم بالمبيدات.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: هذه هي أعراض التسمم الواردة في السلايد.</div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">15</span>يجب أن تفتح أبواب مخازن المواد الكيميائية للخارج كلما كان ذلك ممكناً وتكون مقاومة .للحريق.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: مخازن المواد الكيميائية وشروط أبوابها غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">16</span>ينُصح بنقل المنتجات الكيميائية الزراعية من حاويتها الأصلية إلى زجاجات المياه الفارغة .لسهولة الاستخدام.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: نقل المبيدات إلى زجاجات المياه ممنوع في الممارسة، وغير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">17</span>يجب أن تتضمن ملصقات المبيدات رقم تسجيل المنتج واسم المسجل وعنوانه والمكونات .النشطة.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: بيانات الملصق (رقم التسجيل والمكونات النشطة) غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">18</span>الفئة (IV) في تصنيف السمية تعني أن المبيد سام جداً (Highly toxic).</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: فئات السمية غير مذكورة؛ والفئة IV هي الأقل خطورة لا سام جداً.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">19</span>المواد القابلة للتآكل يمكن أن تسبب حروقاً كيميائية في الجلد والعينين.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: المواد القابلة للتآكل والحروق الكيميائية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">20</span>يُسمح بتحريك السوائل والمبيدات بالأيدي مباشرة عند عدم توفر أدوات القياس والخلط.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: تحريك السوائل بالأيدي ممنوع، وغير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">21</span>يجب تجنب رش المبيدات إذا كانت السماء تمطر أو في أوقات الظهر.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: توقيت الرش والطقس غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">22</span>عند خلط مادتين كيميائيتين معا،ً لا داعي للتأكد من توافقهما أو استشارة خبير.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: توافق المواد عند الخلط غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">23</span>يحُظر رش المبيدات عند هبوب الرياح لتجنب تعريض المزارع لرذاذ وغبار المادة.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الرش عند الرياح غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">24</span>يجب تعديل حجم فوهة الرش لتتناسب قوة قذف المبيد مع بعد أو قرب الأغصان.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: ضبط الفوهة غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">25</span>يُسمح للأطفال والنساء الحوامل بالتواجد في الحقول أثناء رش المبيدات.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: منع الأطفال والحوامل غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">26</span>لا يُسمح للقاصرين بتنظيف المعدات المستخدمة لرش المبيدات.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: عمل القاصرين مع معدات الرش غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">27</span>يجب قراءة الملصقات المعلقة على العبوات لتحديد تاريخ السماح بالدخول من جديد إلى .الحقل.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: فترة السماح بالدخول غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">28</span>يفضل استخدام أحذية مبطنة وممتصة للسوائل عند العمل بالمبيدات الزراعية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: مواصفات الحذاء غير مذكورة في الملفات (المطلوب حذاء مطاطي غير ممتص).</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">29</span>يعُد غسل القفازات قبل إزالتها من الممارسات السليمة بعد تطبيق المبيدات.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: غسل القفازات قبل الإزالة غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">30</span>يمكن أن يحدث التسمم عن طريق الجهاز التنفسي عبر الغازات المتصاعدة خاصة عند ارتفاع .درجة الحرارة.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: التسمم بالاستنشاق غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">31</span>الجرارات الزراعية والسلالم ومضخات رفع المياه من مصادر الأخطار الميكانيكية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الملف يذكر «المعدات والآلات الخطرة» فقط دون تسمية الجرارات والسلالم والمضخات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">32</span>البتر والسحق والكسور والتواءات المفاصل من الآثار المباشرة للأخطار الميكانيكية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: تقسيم الآثار إلى مباشرة وغير مباشرة غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">33</span>الحصول على التدريب الكافي واتباع كتيب الإرشادات يقي من حوادث الآلات الزراعية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: التدريب وكتيب الإرشادات غير مذكورين في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">34</span>العمل لثماني ساعات في بيئة صوتها 120 ديسيبل بدون حماية للأذن لا يسبب ضرراً للسمع.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: حد الـ90 ديسيبل غير مذكور؛ والمؤكد أن 120 ديسيبل تضر بالسمع.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">35</span>تنقل الحيوانات الأليفة والبرية والطيور أمراضاً للإنسان مثل الحمى المالطية وحمى الخنازير.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الأمراض البيولوجية غير مفصلة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">36</span>الالتهابات الفطرية والحساسية من الأمراض الجلدية الناتجة عن الأخطار البيولوجية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الأمراض الجلدية البيولوجية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">37</span>إجراء فحوصات التحري بانتظام والتثقيف الصحي من طرق الوقاية من الأخطار البيولوجية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: طرق الوقاية البيولوجية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">38</span>الاستبدال الفوري للملابس الرطبة يقي من بعض الأخطار الفيزيائية في بيئة العمل.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الأخطار الفيزيائية وتفاصيلها غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">39</span>ارتداء القبعات خلال الخروج نهاراً يقلل من مخاطر التعرض لأشعة الشمس.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: تأثير القبعات والشمس غير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">40</span>الوقوف في وضعية غير مريحة أو الانحناء لفترات طويلة لا يعُد من الأخطار الأرغونومية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: الوضعيات غير المريحة والانحناء من الأخطار الأرغونومية، لكن الملفات لا تنص عليها.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">41</span>تصُنف أجهزة رفع الأشياء الثقيلة وضبط جدول العمل ضمن الضوابط الهندسية للوقاية من .الأخطار الأرغونومية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: أجهزة الرفع هندسية وضبط الجدول إداري، فلا تصح كلها هندسية.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">42</span>عند رفع حمل ثقيل، يجب ثني الساقين وإبقاء الظهر مفروداً مع حمل الجسم بالقرب منك.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: خطوات رفع الحمل غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">43</span>ينُصح بالدوران المفاجئ بالجذع أثناء حمل الأشياء الثقيلة لتوفير الوقت.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: الدوران المفاجئ بالجذع مضر، وغير مذكور في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">44</span>من تمارين الوقاية الأرغونومية رفع الكتفين إلى الأذنين لمدة 10 ثوان ثم إرجاعهما لوضع .البداية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: تمارين الوقاية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">45</span>تزيد الأخطار الكهربائية من احتمالية حدوث الحرائق والانفجارات وقد تسبب الموت.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الأخطار الكهربائية مذكورة بالاسم فقط دون آثارها.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">46</span>وضع الأسلاك في مواسير معزولة من الداخل يُعرف بطريقة (الحراسة).</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> خطأ</div>
+          <div class="why">السبب: الحراسة غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">47</span>تُعد الصيانة الدورية للكهربائيات وتسييج المناطق الكهربائية من طرق الوقاية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: طرق الوقاية الكهربائية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">48</span>ساعات العمل الطويلة والاستغلال الجنسي من مصادر الأخطار النفسية الاجتماعية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: مصادر الأخطار النفسية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">49</span>التعب المزمن والصداع والمشاكل العاطفية قد تكون نتيجة للأخطار النفسية الاجتماعية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: آثار الأخطار النفسية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">50</span>تقديم رعاية خاصة للعاملين الجدد ووضع العامل المناسب في المكان المناسب له نفسياً يقلل .من الأخطار النفسية الاجتماعية.</div>
+        <div class="answer">
+          <div><strong>الإجابة:</strong> صح</div>
+          <div class="why">السبب: الوقاية من الأخطار النفسية غير مذكورة في الملفات.</div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec28">
+      <h2>28. الإجابات النموذجية للأسئلة المقالية (10)</h2>
+      <p class="sol-note">كل الأسئلة المقالية بإجاباتها النموذجية. 3 إجابات مؤكدة من ملفات الشرح، والباقي عليه علامة «راجعها مع المحاضرة».</p>
+      <div class="quiz-card">
+        <div class="q"><span class="num">1</span>اذكر الأهداف الثلاثة الرئيسية للسلامة والصحة المهنية في العمل.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><ol><li>صون وتعزيز صحة العمال وقدرتهم على العمل.</li><li>تحسين بيئة العمل بما يعزز السلامة والصحة.</li><li>تطوير منظمات وثقافات العمل باتجاه تعزيز الصحة والسلامة.</li></ol></div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">2</span>وضّح الفرق الجوهري بين (الخطر - الضرر - العرضة للخطر/المخاطر) مع مثال لكل منها.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><ul><li><strong>الخطر:</strong> أي شيء لديه القدرة على إحداث ضرر (مواد العمل، معداته، مستلزماته، أو ممارسات العمل). مثال: سلك كهربائي مكشوف.</li><li><strong>الضرر:</strong> نتيجة أو عاقبة خطر لم تتم السيطرة عليه (إصابة، مرض، ضرر بالبيئة أو المنشآت أو المعدات). مثال: صدمة كهربائية أو حروق.</li><li><strong>العرضة للخطر / المخاطر:</strong> احتمال تضرر الإنسان أو البيئة أو الممتلكات إذا تعرض لخطر معين. مثال: ملامسة العامل للسلك المكشوف.</li></ul>
+        <p>والفرق الجوهري: الخطر <strong>مصدر</strong> الضرر، والضرر <strong>نتيجة</strong> عدم السيطرة، والعرضة للخطر <strong>احتمال</strong> وقوع ذلك الضرر.</p></div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">3</span>عدّد بالترتيب الخطوات الخمس الرئيسية لتقييم المخاطر في مكان العمل.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><ol><li>تحديد أخطار مكان العمل.</li><li>تقييم المخاطر وترتيبها حسب الأولوية.</li><li>تحديد إجراءات ضبط المخاطر واتخاذ قرار بشأنها.</li><li>اتخاذ الإجراءات وتطبيقها لضبط المخاطر.</li><li>تسجيل النتائج والرصد والمراجعة والتحديث عند الضرورة.</li></ol></div>
+          
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">4</span>اشرح خطوات طريقة (الغسل المكرر الثلاثي) للتخلص الآمن من أوعية المبيدات الفارغة.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>الموضوع غير موجود في ملفات الشرح. الإجابة التالية هي الممارسة القياسية وتحتاج تأكيداً من المحاضرة.</blockquote>
+        <ol><li>تفريغ العبوة تماماً من المبيد في خزان الرش (مع تركها مقلوبة 30 ثانية).</li><li>ملء العبوة بالماء حتى الربع (1/4) وإغلاقها.</li><li>رج العبوة بقوة لمدة 30 ثانية حتى يغسل الماء كل الجوانب.</li><li>صب ماء الغسل في خزان الرش (لا على الأرض) لتستخدم المادة بدل هدرها.</li><li>تكرار العملية ثلاث مرات.</li><li>إتلاف العبوة (ثقبها أو ضغطها) حتى لا تُعاد للاستخدام، ثم التخلص منها بطريقة آمنة.</li></ol></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">5</span>اذكر خمساً من التعليمات والاحتياطات الواجب اتباعها عند تطبيق (رش) مبيدات الآفات في الحقل.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>الموضوع غير موجود في ملفات الشرح. الإجابة التالية هي الممارسة القياسية وتحتاج تأكيداً من المحاضرة.</blockquote>
+        <ol><li>قراءة ملصق المبيد واتباع الجرعة الموصى بها وعدم تجاوزها.</li><li>ارتداء معدات الحماية الشخصية كاملة (ثوب، قفازات، كمامة بفلتر، نظارة، حذاء مطاطي).</li><li>عدم الرش عند هبوب الرياح أو نزول المطر أو في أوقات الظهر شديدة الحرارة.</li><li>منع تواجد الأطفال والنساء الحوامل والقاصرين في الحقل أثناء الرش وبعده.</li><li>عدم الأكل أو الشرب أو التدخين أثناء الرش، والاستحمام وتغيير الملابس بعده.</li><li>ضبط الفوهة والضغط بما يناسب المسافة، والتأكد من توافق المواد عند الخلط.</li></ol></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">6</span>ما هي طرق التعرض الثلاثة للأخطار الكيميائية (التسمم)، وما هو العلاج الأولي العام لكل طريقة؟</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>الموضوع غير موجود في ملفات الشرح (الملفات تذكر عوامل التسمم وأعراضه فقط). الإجابة التالية هي الممارسة القياسية وتحتاج تأكيداً.</blockquote>
+        <div class="table-wrap"><table>
+<tr><th>طريق التعرض</th><th>العلاج الأولي العام</th></tr>
+<tr><td><strong>الجهاز الهضمي</strong> (بلع)</td><td>الإسراع بالتقيؤ (إذا كان المصاب واعياً ولم يتناول مادة كاوية) وشرب الحليب، ونقله للطبيب</td></tr>
+<tr><td><strong>الجلد</strong> (ملامسة)</td><td>غسل المكان المصاب بالماء والصابون مراراً، وخلع الملابس الملوثة، وشرب منبهات كالقهوة والشاي</td></tr>
+<tr><td><strong>الجهاز التنفسي</strong> (استنشاق)</td><td>إخراج المصاب من المكان الملوث وتأمين هواء نظيف مفعم بالأوكسجين</td></tr>
+</table></div></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">7</span>اذكر أنواع مصادر الأخطار الميكانيكية في الزراعة، مع توضيح آثارها المباشرة وغير المباشرة على الإنسان.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>تفاصيل هذا السؤال غير مذكورة في ملفات الشرح (السلايد يذكر اسم نوع الخطر فقط). الإجابة مرجّحة وتحتاج تأكيداً.</blockquote>
+        <p><strong>المصادر:</strong> الجرارات الزراعية، السلالم، مضخات رفع المياه، الآلات الدوارة، والآلات والأدوات الحادة (المنجل، المقص، المنشار).</p>
+        <p><strong>الآثار المباشرة:</strong> البتر، السحق، الكسور، التواءات المفاصل، الجروح والتمزقات. <strong>الآثار غير المباشرة:</strong> فقدان السمع، آلام الظهر، الإعاقة الجسدية.</p>
+        <p><strong>الوقاية:</strong> التدريب الكافي واتباع كتيب الإرشادات.</p></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">8</span>ما المقصود بالأخطار البيولوجية؟ وما أبرز الأمراض التي تسببها وطرق الوقاية منها؟</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>تفاصيل هذا السؤال غير مذكورة في ملفات الشرح (السلايد يذكر اسم نوع الخطر فقط). الإجابة مرجّحة وتحتاج تأكيداً.</blockquote>
+        <p><strong>التعريف:</strong> التأثير السلبي لبعض الكائنات الحية المجهرية على جسم الإنسان.</p>
+        <p><strong>أبرز الأمراض:</strong> الكزاز (التيتانوس) من ملامسة التربة الملوثة، الجمرة الخبيثة من الحيوانات، الحمى المالطية وحمى الخنازير التي تنقلها الحيوانات الأليفة والبرية والطيور، أمراض الطفيليات (اللشمانيا، داء الصفر، الدودة الشصية)، والالتهابات الفطرية والحساسية (أمراض جلدية).</p>
+        <p><strong>الوقاية:</strong> فحوصات التحري بانتظام، التثقيف الصحي، النظافة الشخصية، وتجنب ملامسة التربة والحيوانات الملوثة دون حماية.</p></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">9</span>تحدث عن طرق الوقاية من الأخطار الأرغونومية (الهندسية والإدارية ومعدات الحماية)، ثم اشرح خطوات رفع الحمل الثقيل بشكل صحيح.</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>تفاصيل هذا السؤال غير مذكورة في ملفات الشرح (السلايد يذكر اسم نوع الخطر فقط). الإجابة مرجّحة وتحتاج تأكيداً.</blockquote>
+        <p><strong>الوقاية الهندسية:</strong> أجهزة رفع الأشياء الثقيلة، تعديل مكان العمل وأدواته لتناسب جسم العامل. <strong>الوقاية الإدارية:</strong> ضبط جدول العمل، تناوب العمال، رفع الحمل الثقيل بواسطة شخصين، التوقف 5 دقائق كل ساعة عمل للتمدد. <strong>معدات الحماية الشخصية:</strong> دعامات وأحزمة الظهر وغيرها.</p>
+        <p><strong>خطوات رفع الحمل الصحيح:</strong> ثني الساقين، إبقاء الظهر مفروداً ومستقيماً، حمل الجسم بالقرب منك، وعدم الدوران المفاجئ بالجذع أثناء الحمل.</p></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+      <div class="quiz-card">
+        <div class="q"><span class="num">10</span>كيف يمكن الوقاية من الأخطار النفسية الاجتماعية وتحسين بيئة العمل للعمال في القطاع الزراعي؟</div>
+        <div class="answer">
+          <div class="why" style="margin-top:0;color:var(--text);font-size:.95rem"><blockquote>تفاصيل هذا السؤال غير مذكورة في ملفات الشرح (السلايد يذكر اسم نوع الخطر فقط). الإجابة مرجّحة وتحتاج تأكيداً.</blockquote>
+        <ul><li>تقديم رعاية خاصة للعاملين الجدد.</li><li>وضع العامل المناسب في المكان المناسب له نفسياً.</li><li>تقليل ساعات العمل الطويلة.</li><li>منع العزلة والعنف وسوء المعاملة والتحرش والاستغلال.</li><li>توفير الدعم النفسي والتواصل داخل فريق العمل.</li></ul></div>
+          <div class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> راجعها مع المحاضرة</div>
+        </div>
+      </div>
+    </section>
+    <section class="block collapsible" id="sec29">
+      <h2>29. ملخص سريع للمراجعة (آخر ساعة قبل الامتحان)</h2>
+      <div class="collapsible-body">
+        <blockquote>البنود المعلّمة <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> تفاصيلها غير مكتوبة في السلايدات (تُشرح شفهياً)، فهي للمراجعة السريعة وتحتاج تأكيداً.</blockquote>
+        <ul><li><strong>السلامة والصحة المهنية:</strong> مجال يهتم بسلامة العمال وصحتهم ورفاههم. أهدافها ثلاثة: صون الصحة والقدرة على العمل، تحسين بيئة العمل، تطوير ثقافة العمل.</li><li><strong>أرقام:</strong> 2.78 مليون وفاة سنوياً، 374 مليون إصابة سنوياً، الزراعة = نصف الحوادث المميتة، سن العمل 14 إلى 17.</li><li><strong>الخطر</strong> = شيء لديه القدرة على إحداث ضرر. <strong>الضرر</strong> = نتيجة عدم السيطرة عليه. <strong>العرضة للخطر/المخاطر</strong> = احتمال تضرر الإنسان أو الممتلكات.</li><li><strong>معادلة المخاطر:</strong> العرضة = احتمال وقوع الضرر × شدة الضرر. ضرب، لا جمع.</li><li><strong>خطوات تقييم المخاطر خمس:</strong> تحديد الأخطار، تقييمها وترتيبها، تحديد الإجراءات والقرار، التطبيق، التسجيل والمراجعة.</li><li><strong>الإجراءات الضابطة ستة بالترتيب:</strong> القضاء والاستبدال، الهندسة والتكنولوجيا، التنظيم والتدريب، النظافة والرفاهية، مراقبة الصحة، معدات الحماية الشخصية (الأخيرة).</li><li><strong>أنواع الأخطار سبعة:</strong> كيميائية، ميكانيكية، بيولوجية، فيزيائية، أرغونومية، كهربائية، نفسية اجتماعية.</li><li><strong>النظافة:</strong> غسل اليدين والوجه، الأكل بعد الغسل فقط، الخضار بالماء والخل، الاستحمام بعد العمل، ولا أكل ولا شرب ولا تدخين مع المبيدات.</li><li><strong>غسل اليدين:</strong> 40 إلى 60 ثانية، 12 خطوة (مرقّمة من 0 إلى 11)، والخطوة 10 إغلاق الصنبور بفوطة نظيفة أحادية الاستخدام.</li><li><strong>معدات الحماية:</strong> ثوب، كمامة، قفازات، حذاء أو جزمة، قبعة، نظارة، حماية سمع.</li><li><strong>حزام السلامة:</strong> الحلقة D في منتصف الظهر بين عظام الكتف، والحزام مريح لا يضغط.</li><li><strong>الإسعاف:</strong> رقم 140. <strong>الإطفاء:</strong> رقم 175.</li><li><strong>الطفاية أربع خطوات:</strong> اسحب المسمار، وجّه للقاعدة، اضغط المفتاح، حرّك من جانب لآخر.</li><li><strong>المواد الكيميائية:</strong> أربعة محاور: المصدر، الأثر على البيئة والإنسان، الوقاية، المعالجة.</li><li><strong>الآثار:</strong> مزمنة (تأخذ وقتاً ويصعب ربطها)، حادة (خلال يوم أو يومين).</li><li><strong>التسمم يعتمد على:</strong> تركيز المنتج، الكمية الممتصة، نوع المادة. واللون لا علاقة له.</li><li><strong>أعراض التسمم:</strong> غثيان، رجفة، ضعف، إسهال، تعرق، صداع، دوخة، إغماء.</li><li><strong>الإصابة المهيجة:</strong> لاذع في الجلد أو العينين، وإهمالها = تقرحات أو تقشير الجلد.</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>ميكانيكية:</strong> الجرارات، السلالم، المضخات، الأدوات الحادة. مباشرة: بتر وسحق وكسور والتواءات. غير مباشرة: فقدان السمع وآلام الظهر وإعاقة.</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>بيولوجية:</strong> كائنات مجهرية. الكزاز من التربة الملوثة، الجمرة الخبيثة من الحيوانات، الطفيليات (لشمانيا، داء الصفر، الدودة الشصية).</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>فيزيائية:</strong> الضوضاء بالديسيبل، الحد 90 dB لثماني ساعات، المنشار 100 dB، تجنب الشمس من 12 إلى 4، الحرارة والبرودة.</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>أرغونومية:</strong> تضر بالعضلات والعظام. الوقاية هندسية وإدارية وPPE، والتمدد 5 دقائق كل ساعة، والظهر مفرود مع ثني الساقين.</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>كهربائية:</strong> المولدات والأسلاك والمقابس. الوقاية: التأريض، عزل الأسلاك، التسييج، الصيانة.</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--primary)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <strong>نفسية اجتماعية:</strong> ساعات طويلة، عزلة، تحرش. الآثار: اكتئاب، أرق، ضعف ذاكرة.</li></ul>
+        
+      </div>
+    </section>
+    <section class="block collapsible" id="sec30">
+      <h2>30. قاموس المصطلحات (عربي / إنجليزي)</h2>
+      <div class="collapsible-body">
+        <div class="table-wrap"><table>
+<tr><th>العربي</th><th>الإنجليزي</th><th>المعنى في سطر</th></tr>
+<tr><td>السلامة والصحة المهنية</td><td>Occupational Safety and Health (OSH)</td><td>المجال الذي يحمي صحة العامل وسلامته ورفاهه</td></tr>
+<tr><td>الخطر</td><td>Hazard</td><td>شيء لديه القدرة على إحداث ضرر</td></tr>
+<tr><td>الضرر</td><td>Harm</td><td>نتيجة الخطر غير المسيطر عليه</td></tr>
+<tr><td>العرضة للخطر / المخاطر</td><td>Risk</td><td>احتمال تضرر الإنسان أو الممتلكات من خطر معين</td></tr>
+<tr><td>تقييم المخاطر</td><td>Risk Assessment</td><td>عملية من 5 خطوات لتحديد المخاطر وترتيبها وضبطها</td></tr>
+<tr><td>الإجراءات الضابطة</td><td>Control Measures</td><td>ستة إجراءات تبدأ بالقضاء على الخطر وتنتهي بمعدات الحماية</td></tr>
+<tr><td>معدات الحماية الشخصية</td><td>Personal Protective Equipment (PPE)</td><td>آخر خط دفاع: ثوب، كمامة، قفاز، حذاء، نظارة، قبعة</td></tr>
+<tr><td>الضوابط الهندسية</td><td>Engineering Controls</td><td>تعديل المعدات والتهوية والعزل لتقليل الخطر من المصدر</td></tr>
+<tr><td>الضوابط الإدارية</td><td>Administrative Controls</td><td>تنظيم العمل والتدريب وتناوب العمال وجدول العمل</td></tr>
+<tr><td>الأخطار الكيميائية</td><td>Chemical Hazards</td><td>مخاطر المواد الكيميائية والمبيدات والأسمدة</td></tr>
+<tr><td>الأخطار الميكانيكية</td><td>Mechanical Hazards</td><td>الآلات والأدوات الحادة والمتحركة</td></tr>
+<tr><td>الأخطار البيولوجية</td><td>Biological Hazards</td><td>الكائنات الحية المجهرية المسببة للأمراض</td></tr>
+<tr><td>الأخطار الفيزيائية</td><td>Physical Hazards</td><td>الضوضاء والحرارة والبرودة والإشعاع</td></tr>
+<tr><td>الأخطار الأرغونومية</td><td>Ergonomic Hazards</td><td>سوء تطابق العمل مع جسم الإنسان (عضلات وعظام)</td></tr>
+<tr><td>الأخطار الكهربائية</td><td>Electrical Hazards</td><td>التيار الكهربائي ومصادره</td></tr>
+<tr><td>الأخطار النفسية الاجتماعية</td><td>Psychosocial Hazards</td><td>الضغوط النفسية والعزلة والتحرش وساعات العمل الطويلة</td></tr>
+<tr><td>الآثار الحادة</td><td>Acute Effects</td><td>تظهر خلال يوم أو يومين بعد التعرض</td></tr>
+<tr><td>الآثار المزمنة</td><td>Chronic Effects</td><td>تظهر بعد وقت طويل ويصعب ربطها بالمادة</td></tr>
+<tr><td>التسمم</td><td>Poisoning / Intoxication</td><td>تجاوز كمية المادة السامة قدرة الجسم على إزالتها</td></tr>
+<tr><td>الإصابة المهيجة</td><td>Irritant Injury</td><td>لاذع في الجلد أو العينين قد يتطور لتقرحات</td></tr>
+<tr><td>المبيدات</td><td>Pesticides</td><td>مواد تقتل الآفات: حشرات، فطريات، أعشاب، قوارض</td></tr>
+<tr><td>الأسمدة الكيميائية</td><td>Chemical Fertilizers</td><td>مواد تغذي النبات (ذوّابة أو مركبات)</td></tr>
+<tr><td>فئة السمية</td><td>Toxicity Class</td><td>تصنيف المبيد حسب درجة خطورته (Ia إلى IV)</td></tr>
+<tr><td>الغسل المكرر الثلاثي</td><td>Triple Rinsing</td><td>غسل العبوة الفارغة ثلاث مرات للتخلص الآمن منها</td></tr>
+<tr><td>المادة الماصة</td><td>Absorbent Material</td><td>مادة توضع على الانسكاب لامتصاصه (الرمل الجاف)</td></tr>
+<tr><td>ملصق المبيد</td><td>Pesticide Label</td><td>بطاقة على العبوة فيها التحذيرات والجرعة ورقم التسجيل</td></tr>
+<tr><td>فترة ما قبل الحصاد</td><td>Pre-harvest Interval</td><td>المدة التي يجب انتظارها قبل الحصاد بعد الرش</td></tr>
+<tr><td>تاريخ السماح بالدخول</td><td>Re-entry Period</td><td>المدة قبل السماح بالدخول للحقل بعد الرش</td></tr>
+<tr><td>حزام السلامة</td><td>Safety Harness</td><td>حزام وحبال إنقاذ للعمل في المرتفعات</td></tr>
+<tr><td>الحلقة D</td><td>D-ring</td><td>حلقة معدنية في منتصف الظهر بين عظام الكتف</td></tr>
+<tr><td>حقيبة الإسعافات الأولية</td><td>First Aid Kit</td><td>أدوات للرعاية الأولية للحفاظ على الحياة</td></tr>
+<tr><td>طفاية الحريق</td><td>Fire Extinguisher</td><td>وسيلة إطفاء: اسحب، وجّه للقاعدة، اضغط، حرّك</td></tr>
+<tr><td>التأريض</td><td>Earthing / Grounding</td><td>توصيل المعدات بمجمع أرضي لتصريف التيار</td></tr>
+<tr><td>الحراسة</td><td>Guarding</td><td>إحاطة المناطق الكهربائية وتسييجها</td></tr>
+<tr><td>الديسيبل</td><td>Decibel (dB)</td><td>وحدة قياس شدة الصوت</td></tr>
+<tr><td>حماية السمع</td><td>Hearing Protection</td><td>غطاء للأذنين أو سدادات لتقليل الضوضاء</td></tr>
+<tr><td>الإجهاد الحراري</td><td>Heat Stress</td><td>أثر التعرض للحرارة العالية</td></tr>
+<tr><td>ضربة الشمس</td><td>Heat Stroke</td><td>حالة خطرة من التعرض الشديد للشمس</td></tr>
+<tr><td>قضمة الصقيع</td><td>Frostbite</td><td>أثر التعرض الشديد للبرودة</td></tr>
+<tr><td>الحركات المتكررة</td><td>Repetitive Movements</td><td>حركات تتكرر كثيراً فتضر بالعضلات والمفاصل</td></tr>
+<tr><td>النظافة العامة والشخصية</td><td>Personal Hygiene</td><td>غسل اليدين والوجه والاستحمام ونظافة الطعام</td></tr>
+<tr><td>التثقيف الصحي</td><td>Health Education</td><td>تعليم العمال الوقاية وأساليب السلامة</td></tr>
+<tr><td>فحوصات التحري</td><td>Screening Tests</td><td>فحوصات دورية للكشف المبكر عن الأمراض</td></tr>
+<tr><td>الإنعاش</td><td>Resuscitation</td><td>إجراءات إنقاذ الحياة عند توقف التنفس</td></tr>
+</table></div>
+        
       </div>
     </section>
   </main>
@@ -415,24 +1797,24 @@ html[lang="en"] body { font-family: var(--font-family); }
 
 <div class="overlay" id="overlay"></div>
 <aside class="settings-panel" id="settingsPanel">
-  <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="t-ar">الإعدادات</span><span class="t-en" hidden>Settings</span> <button class="icon-btn" onclick="closeSettings()" style="width:32px;height:32px;font-size:.9rem;" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></h3>
+  <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span> <button class="icon-btn" onclick="closeSettings()" style="width:32px;height:32px;font-size:.9rem;" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></h3>
 
   <div class="setting-group">
-    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span class="t-ar">الثيم</span><span class="t-en" hidden>Theme</span></label>
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>الثيم</span></label>
     <div class="theme-swatches">
-      <div class="swatch light active" data-theme="light" title="فاتح" data-ar-title="فاتح" data-en-title="Light"></div>
-      <div class="swatch dark" data-theme="dark" title="داكن" data-ar-title="داكن" data-en-title="Dark"></div>
-      <div class="swatch sepia" data-theme="sepia" title="سيبيا" data-ar-title="سيبيا" data-en-title="Sepia"></div>
+      <div class="swatch light active" data-theme="light" title="فاتح"></div>
+      <div class="swatch dark" data-theme="dark" title="داكن"></div>
+      <div class="swatch sepia" data-theme="sepia" title="سيبيا"></div>
     </div>
   </div>
 
   <div class="setting-group">
-    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span class="fs-label"><span class="t-ar">حجم الخط</span><span class="t-en" hidden>Font size</span>: <span id="fsVal">16</span>px</span></label>
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span class="fs-label">حجم الخط: <span id="fsVal">16</span>px</span></label>
     <input type="range" id="fontSize" min="12" max="24" value="16" step="1">
   </div>
 
   <div class="setting-group">
-    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 4-8 4 8"/><path d="M4.2 13h5.6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></svg><span class="t-ar">نوع الخط</span><span class="t-en" hidden>Font family</span></label>
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 4-8 4 8"/><path d="M4.2 13h5.6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></svg><span>نوع الخط</span></label>
     <select id="fontFamily">
       <option value="'Segoe UI', Tahoma, sans-serif">Segoe UI (افتراضي)</option>
       <option value="'Tahoma', sans-serif">Tahoma</option>
@@ -445,19 +1827,19 @@ html[lang="en"] body { font-family: var(--font-family); }
   </div>
 
   <div class="setting-group">
-    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span class="t-ar">اختصار المحتوى</span><span class="t-en" hidden>Content shortcuts</span></label>
-    <button class="btn outline" style="width:100%;" onclick="toggleAllCollapse()"><span class="t-ar">طي / فتح كل الأقسام</span><span class="t-en" hidden>Collapse / expand all sections</span></button>
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span>اختصار المحتوى</span></label>
+    <button class="btn outline" style="width:100%;" onclick="toggleAllCollapse()">طي / فتح كل الأقسام</button>
   </div>
 
   <div class="setting-group">
-    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span class="t-ar">ملء الشاشة</span><span class="t-en" hidden>Fullscreen</span></label>
-    <button class="btn outline" style="width:100%;" onclick="toggleFullscreen()"><span class="t-ar">تبديل ملء الشاشة</span><span class="t-en" hidden>Toggle fullscreen</span></button>
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span>ملء الشاشة</span></label>
+    <button class="btn outline" style="width:100%;" onclick="toggleFullscreen()">تبديل ملء الشاشة</button>
   </div>
 
   <div class="setting-group">
-    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg><span class="t-ar">إضافات</span><span class="t-en" hidden>Extras</span></label>
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg><span>إضافات</span></label>
     <label style="font-weight:400;display:flex;align-items:center;gap:.5rem;cursor:pointer;">
-      <input type="checkbox" id="wideMode" onchange="toggleWide()"> <span class="t-ar">عرض عريض (بدون شريط جانبي)</span><span class="t-en" hidden>Wide view (no sidebar)</span>
+      <input type="checkbox" id="wideMode" onchange="toggleWide()"> <span>عرض عريض (بدون شريط جانبي)</span>
     </label>
   </div>
 </aside>
@@ -551,9 +1933,7 @@ btnSearch.addEventListener('click', () => {
 searchBox.addEventListener('input', () => {
   const term = searchBox.value.trim().toLowerCase();
   document.querySelectorAll('main .block').forEach(block => {
-    const head = block.querySelector('h2');
-    const body = block.querySelector('[data-lang]:not([hidden])');
-    const txt = ((head ? head.textContent : '') + ' ' + (body ? body.textContent : '')).toLowerCase();
+    const txt = block.textContent.toLowerCase();
     block.style.display = !term || txt.includes(term) ? '' : 'none';
   });
 });
@@ -561,36 +1941,6 @@ searchBox.addEventListener('input', () => {
 window.addEventListener('scroll', () => {
   document.getElementById('toTop').classList.toggle('show', window.scrollY > 400);
 });
-
-/* ================= bilingual engine ================= */
-const URL_LANG = new URLSearchParams(location.search).get('lang');
-let LANG = URL_LANG ? (URL_LANG === 'en' ? 'en' : 'ar') : ((localStorage.getItem('lang') === 'en') ? 'en' : 'ar');
-const TXT = {
-  ar: { search:'ابحث في المحتوى...', title:'السلامة والصحة المهنية - مراجعة شاملة', lang:'EN' },
-  en: { search:'Search the content...', title:'Occupational Safety and Health - Complete Review', lang:'ع' }
-};
-function L(){ return TXT[LANG]; }
-
-function applyLang(lang){
-  LANG = (lang === 'en') ? 'en' : 'ar';
-  const d = document.documentElement;
-  d.setAttribute('lang', LANG);
-  d.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
-  document.querySelectorAll('.t-ar').forEach(e => e.hidden = LANG !== 'ar');
-  document.querySelectorAll('.t-en').forEach(e => e.hidden = LANG !== 'en');
-  document.querySelectorAll('[data-lang]').forEach(e => e.hidden = e.getAttribute('data-lang') !== LANG);
-  document.querySelectorAll('[data-en-title]').forEach(el => {
-    el.setAttribute('title', (LANG === 'en') ? el.getAttribute('data-en-title') : el.getAttribute('data-ar-title'));
-  });
-  document.getElementById('searchBox').placeholder = L().search;
-  document.getElementById('langLabel').textContent = L().lang;
-  document.title = L().title;
-  localStorage.setItem('lang', LANG);
-}
-document.getElementById('btnLang').addEventListener('click', () => {
-  applyLang(LANG === 'ar' ? 'en' : 'ar');
-});
-applyLang(LANG);
 
 document.querySelectorAll('nav.sidebar a').forEach(a => {
   a.addEventListener('click', e => {
