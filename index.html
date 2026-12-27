@@ -2378,6 +2378,22 @@ document.querySelectorAll('.quiz-block').forEach(block => {
     resultEl.hidden = false;
     resultEl.scrollIntoView({behavior:'smooth', block:'center'});
   });
+
+  /* التصحيح والنتيجة تحت آخر سؤال، وزرار التصحيح كمان تحت، وبيتحسب لوحده أول ما تخلص كل الأسئلة */
+  const bottomBar = document.createElement('div');
+  bottomBar.className = 'quiz-actions';
+  block.appendChild(resultEl);
+  bottomBar.appendChild(checkBtn);
+  block.appendChild(bottomBar);
+  const syncBar = () => { bottomBar.hidden = checkBtn.hidden; };
+  new MutationObserver(syncBar).observe(checkBtn, {attributes: true, attributeFilter: ['hidden']});
+  syncBar();
+
+  block.addEventListener('click', e => {
+    const opt = e.target.closest ? e.target.closest('.option') : null;
+    if (!opt || !block.classList.contains('testing') || block.classList.contains('checked')) return;
+    if (cards.every(c => c.querySelector('.option.selected'))) checkBtn.click();
+  });
 });
 
 if ('serviceWorker' in navigator) {
